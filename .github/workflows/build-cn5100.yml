@@ -49,6 +49,15 @@ jobs:
           ./scripts/feeds update -a
           ./scripts/feeds install -a
 
+      - name: Trim QModem to Fibocom QMI driver
+        run: |
+          # CN5100 uses Fibocom 2cb7:0104 (qmi_wwan_f).
+          # qmi_wwan_q would make qca-nss-ecm enable RAWIP and reference
+          # nss_rmnet_rx_get_ifnum, which is not exported on ipq60xx.
+          sed -i '/PACKAGE_qmodem_INCLUDE_vendor-qmi-wwan:kmod-qmi_wwan_q/d' feeds/qmodem/application/qmodem/Makefile
+          sed -i '/PACKAGE_qmodem_INCLUDE_vendor-qmi-wwan:kmod-qmi_wwan_s/d' feeds/qmodem/application/qmodem/Makefile
+          grep -n 'vendor-qmi-wwan' feeds/qmodem/application/qmodem/Makefile
+
       - name: Prepare config
         run: |
           cp .github/cn5100.config .config
