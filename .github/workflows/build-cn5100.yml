@@ -49,6 +49,11 @@ jobs:
           ./scripts/feeds update -a
           ./scripts/feeds install -a
 
+      - name: Install QModem feed packages
+        run: |
+          ./scripts/feeds install -a -p qmodem
+          ls -d feeds/qmodem/application/qmodem feeds/qmodem/luci/luci-app-qmodem-next
+
       - name: Trim QModem to Fibocom QMI driver
         run: |
           # CN5100 uses Fibocom 2cb7:0104 (qmi_wwan_f).
@@ -63,6 +68,7 @@ jobs:
           cp .github/cn5100.config .config
           make defconfig
           grep -E 'CONFIG_TARGET_qualcommax|DEVICE_zmtel_cn5100' .config || true
+          grep -E 'CONFIG_PACKAGE_(qmodem|luci-app-qmodem-next|qmodem-smsd|sms-forwarder-next|luci-i18n-qmodem-next)' .config || true
 
       - name: Download sources
         run: make download -j8
