@@ -17,6 +17,9 @@ case "$FIRMWARE" in
 	cambiumnetworks,xe3-4)
 		caldata_extract "0:ART" 0x1000 0x10000
 		;;
+	smawave,srs821)
+		caldata_extract "0:ART" 0x1000 0x10000
+		;;
 	cmiot,ax18|\
 	glinet,gl-ax1800|\
 	glinet,gl-axt1800|\
@@ -26,7 +29,9 @@ case "$FIRMWARE" in
 	netgear,wax610|\
 	netgear,wax610y|\
 	redmi,ax5|\
-	xiaomi,ax1800|\
+	xiaomi,ax1800)
+		caldata_extract "0:ART" 0x1000 0x10000
+		;;
 	kt,ar06-012h|\
 	lg,gapd-7500|\
 	philips,ly1800|\

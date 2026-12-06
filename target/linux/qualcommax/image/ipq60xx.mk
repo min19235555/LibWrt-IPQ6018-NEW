@@ -418,3 +418,20 @@ define Device/sy_y6010
 	IMAGE/factory.bin := append-kernel | pad-to $$(KERNEL_SIZE) | append-rootfs | append-metadata
 endef
 TARGET_DEVICES += sy_y6010
+
+define Device/smawave_srs821
+	$(call Device/FitImage)
+	$(call Device/UbiFit)
+	DEVICE_VENDOR := SMAWave
+	DEVICE_MODEL := SRS821
+	DEVICE_DTS := ipq6018-srs821
+	BLOCKSIZE := 128k
+	PAGESIZE := 2048
+	SOC := ipq6018
+	DEVICE_PACKAGES := ipq-wifi-smawave_srs821 \
+		kmod-usb-net-qmi-wwan kmod-usb-serial-option \
+		kmod-usb-serial-qualcomm uqmi
+	IMAGES += factory.ubin
+	IMAGE/factory.ubin := append-ubi | qsdk-ipq-factory-nand
+endef
+TARGET_DEVICES += smawave_srs821

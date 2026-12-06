@@ -46,6 +46,10 @@ platform_do_upgrade() {
 		CI_UBIPART="rootfs"
 		nand_do_upgrade "$1"
 		;;
+	smawave,srs821)
+		CI_UBIPART="rootfs"
+		nand_do_upgrade "$1"
+		;;
 	cmiot,ax18|\
 	redmi,ax5|\
 	xiaomi,ax1800|\
