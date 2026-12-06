@@ -53,6 +53,15 @@ jobs:
         run: |
           ./scripts/feeds install -a -p qmodem
           ls -d feeds/qmodem/application/qmodem feeds/qmodem/luci/luci-app-qmodem-next
+          echo '--- installed QModem packages ---'
+          find package/feeds/qmodem -maxdepth 2 -name Makefile -print 2>/dev/null | sort | head -50 || true
+
+      - name: Add 7Dollar theme
+        run: |
+          rm -rf package/luci-theme-7dollar
+          git clone --depth 1 https://github.com/itsmaiGe/luci-theme-7dollar.git package/luci-theme-7dollar
+          rm -rf package/luci-theme-7dollar/.git
+          test -f package/luci-theme-7dollar/Makefile
 
       - name: Trim QModem to Fibocom QMI driver
         run: |
@@ -63,12 +72,41 @@ jobs:
           sed -i '/PACKAGE_qmodem_INCLUDE_vendor-qmi-wwan:kmod-qmi_wwan_s/d' feeds/qmodem/application/qmodem/Makefile
           grep -n 'vendor-qmi-wwan' feeds/qmodem/application/qmodem/Makefile
 
+      - name: Add Fibocom FG150-AE support
+        run: |
+          python3 - <<'PY'
+          import json
+          p = 'feeds/qmodem/application/qmodem/files/usr/share/qmodem/modem_support.json'
+          with open(p) as f:
+              data = json.load(f)
+          for section in ('usb', 'pcie'):
+              entries = data['modem_support'][section]
+              if 'fm150-ae' in entries and 'fg150-ae' not in entries:
+                  entries['fg150-ae'] = json.loads(json.dumps(entries['fm150-ae']))
+          with open(p, 'w') as f:
+              json.dump(data, f, indent=4, ensure_ascii=False)
+              f.write('\n')
+          PY
+          python3 - <<'PY'
+          p = 'feeds/qmodem/application/qmodem/files/usr/share/qmodem/vendor/fibocom.sh'
+          with open(p) as f:
+              s = f.read()
+          s = s.replace('fm150|fm150-*) return 1 ;;', 'fm150|fm150-*|fg150|fg150-*) return 1 ;;')
+          with open(p, 'w') as f:
+              f.write(s)
+          PY
+          grep -n 'fg150' feeds/qmodem/application/qmodem/files/usr/share/qmodem/vendor/fibocom.sh
+          python3 -c "import json; d=json.load(open('feeds/qmodem/application/qmodem/files/usr/share/qmodem/modem_support.json')); print({k: 'fg150-ae' in d['modem_support'][k] for k in ('usb','pcie')})"
+
       - name: Prepare config
         run: |
           cp .github/cn5100.config .config
           make defconfig
           grep -E 'CONFIG_TARGET_qualcommax|DEVICE_zmtel_cn5100' .config || true
-          grep -E 'CONFIG_PACKAGE_(qmodem|luci-app-qmodem-next|qmodem-smsd|sms-forwarder-next|luci-i18n-qmodem-next)' .config || true
+          grep -E 'CONFIG_PACKAGE_(qmodem|luci-app-qmodem-next|qmodem-smsd|sms-forwarder-next|luci-i18n-qmodem-next|luci-theme-argon|luci-theme-7dollar)' .config || true
+          for pkg in qmodem luci-app-qmodem-next luci-theme-argon luci-theme-7dollar; do
+            grep -q "^CONFIG_PACKAGE_${pkg}=y" .config || { echo "ERROR: ${pkg} not selected"; exit 1; }
+          done
 
       - name: Download sources
         run: make download -j8
