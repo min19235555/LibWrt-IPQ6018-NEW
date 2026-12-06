@@ -71,7 +71,7 @@ kt,ar06-012h)
 	ucidef_set_led_netdev "wlan" "WLAN5G" "green:wifi" "phy0-ap0" "link tx rx"
 	ucidef_set_led_netdev "wlan" "WLAN2G" "green:wifi" "phy1-ap0" "link tx rx"
 	;;
-zte,cn5100)
+zmtel,cn5100)
 	ucidef_set_led_netdev "wifi5g" "WIFI5G" "green:wifi5g" "phy0-ap0" "tx rx link"
 	ucidef_set_led_netdev "wifi2g" "WIFI2G" "green:wifi2g" "phy1-ap0" "tx rx link"
 	;;

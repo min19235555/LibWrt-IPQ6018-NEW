@@ -46,7 +46,7 @@ platform_do_upgrade() {
 		CI_UBIPART="rootfs"
 		nand_do_upgrade "$1"
 		;;
-	zte,cn5100)
+	zmtel,cn5100)
 		CI_UBIPART="rootfs"
 		nand_do_upgrade "$1"
 		;;

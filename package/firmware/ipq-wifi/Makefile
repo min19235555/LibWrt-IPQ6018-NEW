@@ -129,7 +129,7 @@ ALLWIFIBOARDS:= \
 	zn_m2 \
 	philips_ly1800 \
 	sy_y6010 \
-	zte_cn5100
+	zmtel_cn5100
 
 ALLWIFIPACKAGES:=$(foreach BOARD,$(ALLWIFIBOARDS),ipq-wifi-$(BOARD))
 
@@ -334,6 +334,6 @@ $(eval $(call generate-ipq-wifi-package,zn_m2,ZN M2))
 $(eval $(call generate-ipq-wifi-package,zyxel_scr50axe,Zyxel SCR50AXE))
 $(eval $(call generate-ipq-wifi-package,philips_ly1800,Philips LY1800))
 $(eval $(call generate-ipq-wifi-package,sy_y6010,SY Y6010))
-$(eval $(call generate-ipq-wifi-package,zte_cn5100,ZTE CN5100))
+$(eval $(call generate-ipq-wifi-package,zmtel_cn5100,ZMTel CN5100))
 
 $(foreach PACKAGE,$(ALLWIFIPACKAGES),$(eval $(call BuildPackage,$(PACKAGE))))

@@ -17,7 +17,7 @@ case "$FIRMWARE" in
 	cambiumnetworks,xe3-4)
 		caldata_extract "0:ART" 0x1000 0x10000
 		;;
-	zte,cn5100)
+	zmtel,cn5100)
 		caldata_extract "0:ART" 0x1000 0x10000
 		;;
 	cmiot,ax18|\

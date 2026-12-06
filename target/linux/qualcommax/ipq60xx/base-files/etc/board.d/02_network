@@ -33,7 +33,7 @@ ipq60xx_setup_interfaces()
 	yuncore,fap650)
 		ucidef_set_interfaces_lan_wan "lan1 lan2 lan3 lan4" "wan"
 		;;
-	zte,cn5100)
+	zmtel,cn5100)
 		ucidef_set_interface_lan "lan1 lan2"
 		;;
 	netgear,wax214)
@@ -76,7 +76,7 @@ ipq60xx_setup_macs()
 	alfa-network,ap120c-ax)
 		label_mac=$(mtd_get_mac_binary 0:ART 12)
 		;;
-	zte,cn5100)
+	zmtel,cn5100)
 		label_mac=$(mtd_get_mac_binary 0:ART 18)
 		lan_mac=$label_mac
 		;;
