@@ -418,3 +418,22 @@ define Device/sy_y6010
 	IMAGE/factory.bin := append-kernel | pad-to $$(KERNEL_SIZE) | append-rootfs | append-metadata
 endef
 TARGET_DEVICES += sy_y6010
+
+define Device/zte_cn5100
+	$(call Device/FitImage)
+	$(call Device/UbiFit)
+	DEVICE_VENDOR := ZTE
+	DEVICE_MODEL := CN5100
+	DEVICE_DTS := ipq6018-cn5100
+	DEVICE_DTS_CONFIG := config@cp01-c3
+	BLOCKSIZE := 128k
+	PAGESIZE := 2048
+	SOC := ipq6018
+	IMAGE_SIZE := 60m
+	DEVICE_PACKAGES := ipq-wifi-zte_cn5100 \
+		kmod-usb-net-qmi-wwan kmod-usb-serial-option \
+		kmod-usb-serial-qualcomm uqmi
+	IMAGES += factory.ubin
+	IMAGE/factory.ubin := append-ubi | qsdk-ipq-factory-nand
+endef
+TARGET_DEVICES += zte_cn5100
