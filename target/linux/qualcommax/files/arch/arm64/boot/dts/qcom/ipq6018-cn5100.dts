@@ -149,7 +149,120 @@
 		nand-bus-width = <8>;
 
 		partitions {
-			compatible = "qcom,smem-part";
+			compatible = "fixed-partitions";
+			#address-cells = <1>;
+			#size-cells = <1>;
+
+			partition@0 {
+				label = "0:sbl1";
+				reg = <0x0 0x180000>;
+			};
+
+			partition@180000 {
+				label = "0:mibib";
+				reg = <0x180000 0x20000>;
+			};
+
+			partition@1a0000 {
+				label = "0:bootconfig";
+				reg = <0x1a0000 0x40000>;
+			};
+
+			partition@1e0000 {
+				label = "0:bootconfig1";
+				reg = <0x1e0000 0x40000>;
+			};
+
+			partition@220000 {
+				label = "0:qsee_1";
+				reg = <0x220000 0x340000>;
+			};
+
+			partition@560000 {
+				label = "0:qsee";
+				reg = <0x560000 0x340000>;
+			};
+
+			partition@8a0000 {
+				label = "0:devcfg_1";
+				reg = <0x8a0000 0x20000>;
+			};
+
+			partition@8c0000 {
+				label = "0:devcfg";
+				reg = <0x8c0000 0x20000>;
+			};
+
+			partition@8e0000 {
+				label = "0:rpm_1";
+				reg = <0x8e0000 0x80000>;
+			};
+
+			partition@960000 {
+				label = "0:rpm";
+				reg = <0x960000 0x80000>;
+			};
+
+			partition@9e0000 {
+				label = "0:cdt_1";
+				reg = <0x9e0000 0x20000>;
+			};
+
+			partition@a00000 {
+				label = "0:cdt";
+				reg = <0xa00000 0x20000>;
+			};
+
+			partition@a20000 {
+				label = "0:appsblenv";
+				reg = <0xa20000 0x20000>;
+			};
+
+			partition@a40000 {
+				label = "0:appsbl_1";
+				reg = <0xa40000 0x140000>;
+			};
+
+			partition@b80000 {
+				label = "0:appsbl";
+				reg = <0xb80000 0x140000>;
+			};
+
+			partition@cc0000 {
+				label = "0:art";
+				reg = <0xcc0000 0x80000>;
+			};
+
+			partition@d40000 {
+				label = "rootfs_1";
+				reg = <0xd40000 0x2ec0000>;
+			};
+
+			partition@3c00000 {
+				label = "rootfs";
+				reg = <0x3c00000 0x3c00000>;
+				linux,rootfs;
+			};
+
+			partition@7800000 {
+				label = "factory";
+				reg = <0x7800000 0x100000>;
+			};
+
+			partition@7900000 {
+				label = "hwsw_cfg";
+				reg = <0x7900000 0x100000>;
+			};
+
+			partition@7a00000 {
+				label = "user_cfg";
+				reg = <0x7a00000 0x100000>;
+			};
+
+			partition@7b00000 {
+				label = "zone";
+				reg = <0x7b00000 0x100000>;
+			};
 		};
 	};
 };
