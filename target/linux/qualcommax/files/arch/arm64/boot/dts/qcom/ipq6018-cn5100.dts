@@ -162,83 +162,83 @@
 			#size-cells = <1>;
 
 			partition@0 {
-				label = "0:sbl1";
-				reg = <0x0 0x180000>;
+				label = "0:SBL1";
+				reg = <0x0 0xc0000>;
 			};
 
-			partition@180000 {
-				label = "0:mibib";
-				reg = <0x180000 0x20000>;
+			partition@c0000 {
+				label = "0:MIBIB";
+				reg = <0xc0000 0x10000>;
 			};
 
-			partition@1a0000 {
-				label = "0:bootconfig";
-				reg = <0x1a0000 0x40000>;
+			partition@d0000 {
+				label = "0:BOOTCONFIG";
+				reg = <0xd0000 0x20000>;
 			};
 
-			partition@1e0000 {
-				label = "0:bootconfig1";
-				reg = <0x1e0000 0x40000>;
+			partition@f0000 {
+				label = "0:BOOTCONFIG1";
+				reg = <0xf0000 0x20000>;
 			};
 
-			partition@220000 {
-				label = "0:qsee_1";
-				reg = <0x220000 0x340000>;
+			partition@110000 {
+				label = "0:QSEE_1";
+				reg = <0x110000 0x1a0000>;
 			};
 
-			partition@560000 {
-				label = "0:qsee";
-				reg = <0x560000 0x340000>;
+			partition@2b0000 {
+				label = "0:QSEE";
+				reg = <0x2b0000 0x1a0000>;
 			};
 
-			partition@8a0000 {
-				label = "0:devcfg_1";
-				reg = <0x8a0000 0x20000>;
+			partition@450000 {
+				label = "0:DEVCFG_1";
+				reg = <0x450000 0x10000>;
 			};
 
-			partition@8c0000 {
-				label = "0:devcfg";
-				reg = <0x8c0000 0x20000>;
+			partition@460000 {
+				label = "0:DEVCFG";
+				reg = <0x460000 0x10000>;
 			};
 
-			partition@8e0000 {
-				label = "0:rpm_1";
-				reg = <0x8e0000 0x80000>;
+			partition@470000 {
+				label = "0:RPM_1";
+				reg = <0x470000 0x40000>;
 			};
 
-			partition@960000 {
-				label = "0:rpm";
-				reg = <0x960000 0x80000>;
+			partition@4b0000 {
+				label = "0:RPM";
+				reg = <0x4b0000 0x40000>;
 			};
 
-			partition@9e0000 {
-				label = "0:cdt_1";
-				reg = <0x9e0000 0x20000>;
+			partition@4f0000 {
+				label = "0:CDT_1";
+				reg = <0x4f0000 0x10000>;
 			};
 
-			partition@a00000 {
-				label = "0:cdt";
-				reg = <0xa00000 0x20000>;
+			partition@500000 {
+				label = "0:CDT";
+				reg = <0x500000 0x10000>;
 			};
 
-			partition@a20000 {
-				label = "0:appsblenv";
-				reg = <0xa20000 0x20000>;
+			partition@510000 {
+				label = "0:APPSBLENV";
+				reg = <0x510000 0x10000>;
 			};
 
-			partition@a40000 {
-				label = "0:appsbl_1";
-				reg = <0xa40000 0x140000>;
+			partition@520000 {
+				label = "0:APPSBL_1";
+				reg = <0x520000 0xa0000>;
 			};
 
-			partition@b80000 {
-				label = "0:appsbl";
-				reg = <0xb80000 0x140000>;
+			partition@5c0000 {
+				label = "0:APPSBL";
+				reg = <0x5c0000 0xa0000>;
 			};
 
-			partition@cc0000 {
-				label = "0:art";
-				reg = <0xcc0000 0x80000>;
+			partition@660000 {
+				label = "0:ART";
+				reg = <0x660000 0x40000>;
 			};
 		};
 	};
