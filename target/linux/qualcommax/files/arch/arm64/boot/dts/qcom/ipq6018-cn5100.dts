@@ -260,33 +260,8 @@
 
 			partition@0 {
 				label = "rootfs";
-				reg = <0x0 0x3c00000>;
+				reg = <0x0 0xf000000>;
 				linux,rootfs;
-			};
-
-			partition@3c00000 {
-				label = "rootfs_1";
-				reg = <0x3c00000 0x3c00000>;
-			};
-
-			partition@7800000 {
-				label = "factory";
-				reg = <0x7800000 0x100000>;
-			};
-
-			partition@7900000 {
-				label = "hwsw_cfg";
-				reg = <0x7900000 0x100000>;
-			};
-
-			partition@7a00000 {
-				label = "user_cfg";
-				reg = <0x7a00000 0x100000>;
-			};
-
-			partition@7b00000 {
-				label = "zone";
-				reg = <0x7b00000 0x100000>;
 			};
 		};
 	};
