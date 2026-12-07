@@ -127,6 +127,13 @@
 			bias-pull-up;
 		};
 	};
+
+	spi_0_pins: spi-0-state {
+		pins = "gpio38", "gpio39", "gpio40", "gpio41";
+		function = "blsp0_spi";
+		drive-strength = <8>;
+		bias-pull-down;
+	};
 };
 
 &blsp1_uart3 {
@@ -139,14 +146,15 @@
 	status = "okay";
 };
 
-&qpic_nand {
+&blsp1_spi1 {
 	status = "okay";
+	pinctrl-0 = <&spi_0_pins>;
+	pinctrl-names = "default";
 
-	nand@0 {
+	flash@0 {
+		compatible = "jedec,spi-nor";
 		reg = <0>;
-		nand-ecc-strength = <8>;
-		nand-ecc-step-size = <512>;
-		nand-bus-width = <8>;
+		spi-max-frequency = <50000000>;
 
 		partitions {
 			compatible = "fixed-partitions";
@@ -232,16 +240,33 @@
 				label = "0:art";
 				reg = <0xcc0000 0x80000>;
 			};
+		};
+	};
+};
 
-			partition@d40000 {
-				label = "rootfs_1";
-				reg = <0xd40000 0x2ec0000>;
+&qpic_nand {
+	status = "okay";
+
+	nand@0 {
+		reg = <0>;
+		nand-ecc-strength = <8>;
+		nand-ecc-step-size = <512>;
+		nand-bus-width = <8>;
+
+		partitions {
+			compatible = "fixed-partitions";
+			#address-cells = <1>;
+			#size-cells = <1>;
+
+			partition@0 {
+				label = "rootfs";
+				reg = <0x0 0x3c00000>;
+				linux,rootfs;
 			};
 
 			partition@3c00000 {
-				label = "rootfs";
+				label = "rootfs_1";
 				reg = <0x3c00000 0x3c00000>;
-				linux,rootfs;
 			};
 
 			partition@7800000 {
