@@ -8,6 +8,7 @@ on:
     paths:
       - 'target/linux/qualcommax/**'
       - 'package/firmware/ipq-wifi/**'
+      - 'package/qmodem-cn5100-led/**'
       - '.github/workflows/build-cn5100.yml'
       - '.github/cn5100.config'
 

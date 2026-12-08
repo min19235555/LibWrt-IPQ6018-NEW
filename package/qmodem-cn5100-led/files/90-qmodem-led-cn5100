@@ -1,0 +1,23 @@
+#!/bin/sh
+
+[ -x /usr/share/qmodem/led_scripts/cn5100.sh ] || exit 0
+
+# Keep the profile idempotent: only create the section on first boot.
+if ! uci -q get qmodem_led.cn5100 >/dev/null; then
+	uci -q set qmodem_led.cn5100=network_detect
+	uci -q set qmodem_led.cn5100.enabled='1'
+	uci -q set qmodem_led.cn5100.script='cn5100'
+fi
+
+if ! uci -q get qmodem_led.main >/dev/null; then
+	uci -q set qmodem_led.main=main
+fi
+if ! uci -q get qmodem_led.main.poll_interval >/dev/null; then
+	uci -q set qmodem_led.main.poll_interval='5'
+fi
+
+uci -q commit qmodem_led
+/etc/init.d/qmodem_led enable
+/etc/init.d/qmodem_led restart
+
+exit 0
