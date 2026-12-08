@@ -8,6 +8,7 @@
 #
 # WiFi LEDs (green:wifi2g / green:wifi5g) are intentionally untouched.
 
+. /usr/share/qmodem/modem_util.sh
 . /usr/share/qmodem/led_scripts/connectivity.sh
 . /lib/functions.sh
 
@@ -20,6 +21,8 @@ LED_SIGNAL_STRONG="green:signal-strong"
 
 ON_OFF="$1"
 MODEM_CFG=
+AT_PORT=
+USE_UBUS_FLAG=
 
 led_set()
 {
@@ -110,9 +113,11 @@ led_all_off()
 
 find_modem()
 {
-	local section path at_port metric selected selected_metric=256
+	local section path at_port metric selected selected_at_port selected_metric=256
 
 	MODEM_CFG=
+	AT_PORT=
+	USE_UBUS_FLAG=
 
 	for section in $(uci -q show qmodem | sed -n \
 		-e 's/^qmodem\.\([A-Za-z0-9_]*\)=modem-device$/\1/p' \
@@ -129,13 +134,51 @@ find_modem()
 		esac
 		if [ -z "$selected" ] || [ "$metric" -lt "$selected_metric" ]; then
 			selected="$section"
+			selected_at_port="$at_port"
 			selected_metric="$metric"
 		fi
 	done
 
 	[ -n "$selected" ] || return 1
 	MODEM_CFG="$selected"
+	AT_PORT="$selected_at_port"
+	case "$(uci -q get "qmodem.${selected}.use_ubus")" in
+		0) USE_UBUS_FLAG= ;;
+		*) USE_UBUS_FLAG=-u ;;
+	esac
 	return 0
+}
+
+at_cmd()
+{
+	[ -n "$AT_PORT" ] || return 1
+	use_ubus_flag="$USE_UBUS_FLAG"
+	at "$AT_PORT" "$1" 2>/dev/null
+}
+
+sim_ready()
+{
+	local response
+
+	response="$(at_cmd 'AT+CPIN?')"
+	printf '%s\n' "$response" | grep -q 'CPIN: READY'
+}
+
+network_ready()
+{
+	local response line oper
+
+	response="$(at_cmd 'AT+COPS?')"
+	line="$(printf '%s\n' "$response" | tr -d '\r' | grep '+COPS:' | head -n 1)"
+	[ -n "$line" ] || return 1
+
+	line="${line#*:}"
+	oper="$(printf '%s' "$line" | awk -F',' '{print $3}')"
+	oper="${oper#\"}"
+	oper="${oper%\"}"
+	oper="$(printf '%s' "$oper" | tr -d ' ')"
+
+	[ -n "$oper" ]
 }
 
 modem_rsrp()
@@ -180,8 +223,13 @@ failed_polls=0
 led_status_red ""
 
 while true; do
-	find_modem
-	rsrp="$(modem_rsrp)"
+	rsrp=
+
+	# Signal bars are only valid after SIM and network registration.
+	# QModem can keep returning a stale RSRP when the SIM is removed.
+	if find_modem && sim_ready && network_ready; then
+		rsrp="$(modem_rsrp)"
+	fi
 
 	if internet_up; then
 		internet=1

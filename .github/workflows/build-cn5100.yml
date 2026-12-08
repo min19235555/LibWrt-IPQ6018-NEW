@@ -84,6 +84,13 @@ jobs:
           rm -rf package/luci-theme-7dollar/.git
           test -f package/luci-theme-7dollar/Makefile
 
+      - name: Add Aurora theme
+        run: |
+          rm -rf package/luci-theme-aurora
+          git clone --depth 1 https://github.com/eamonxg/luci-theme-aurora.git package/luci-theme-aurora
+          rm -rf package/luci-theme-aurora/.git
+          test -f package/luci-theme-aurora/Makefile
+
       - name: Trim QModem to Fibocom QMI driver
         run: |
           # CN5100 uses Fibocom 2cb7:0104 (qmi_wwan_f).
@@ -124,8 +131,8 @@ jobs:
           cp .github/cn5100.config .config
           make defconfig
           grep -E 'CONFIG_TARGET_qualcommax|DEVICE_zmtel_cn5100' .config || true
-          grep -E 'CONFIG_PACKAGE_(qmodem|luci-app-qmodem-next|qmodem-smsd|sms-forwarder-next|luci-i18n-qmodem-next|luci-theme-argon|luci-theme-7dollar)' .config || true
-          for pkg in qmodem luci-app-qmodem-next luci-theme-argon luci-theme-7dollar; do
+          grep -E 'CONFIG_PACKAGE_(qmodem|luci-app-qmodem-next|qmodem-smsd|sms-forwarder-next|luci-i18n-qmodem-next|luci-theme-argon|luci-theme-7dollar|luci-theme-aurora)' .config || true
+          for pkg in qmodem luci-app-qmodem-next luci-theme-argon luci-theme-7dollar luci-theme-aurora; do
             grep -q "^CONFIG_PACKAGE_${pkg}=y" .config || { echo "ERROR: ${pkg} not selected"; exit 1; }
           done
 
