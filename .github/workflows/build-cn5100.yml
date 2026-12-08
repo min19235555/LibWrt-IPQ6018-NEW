@@ -65,10 +65,10 @@ jobs:
             feeds/qmodem/application/qmodem/files/etc/uci-defaults/90-qmodem-led-cn5100
           cat >> feeds/qmodem/application/qmodem/files/etc/config/qmodem_led <<'EOF'
 
-config network_detect 'cn5100'
-	option enabled '1'
-	option script 'cn5100'
-EOF
+          config network_detect 'cn5100'
+          option enabled '1'
+          option script 'cn5100'
+          EOF
           grep -q 'qmodem_led enable' \
             feeds/qmodem/application/qmodem/files/etc/uci-defaults/luci-app-qmodem || \
             echo '/etc/init.d/qmodem_led enable' \
