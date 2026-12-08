@@ -21,6 +21,9 @@ define Package/qmodem-cn5100-led/description
   modem is registered with a valid signal.
 endef
 
+define Build/Compile
+endef
+
 define Package/qmodem-cn5100-led/install
 	$(INSTALL_DIR) $(1)/usr/share/qmodem/led_scripts
 	$(INSTALL_BIN) ./files/cn5100.sh $(1)/usr/share/qmodem/led_scripts/cn5100.sh

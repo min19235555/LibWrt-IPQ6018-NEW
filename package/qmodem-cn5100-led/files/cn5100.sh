@@ -148,40 +148,32 @@ at_cmd()
 
 modem_registered()
 {
-	local cmd response stat
+	local response line oper act
 
 	# A missing or locked SIM cannot provide a usable network.
 	response="$(at_cmd 'AT+CPIN?')"
 	printf '%s\n' "$response" | grep -q 'CPIN: READY' || return 1
 
-	# First establish that the modem is registered on a cellular network.
-	for cmd in 'AT+CREG?' 'AT+CGREG?' 'AT+CEREG?'; do
-		response="$(at_cmd "$cmd")"
-		stat="$(printf '%s\n' "$response" | tr -d '\r' | awk '
-			/\+[A-Z]*REG:/ {
-				line = $0
-				sub(/^[^:]*:/, "", line)
-				gsub(/ /, "", line)
-				n = split(line, value, ",")
-				print (n >= 2 ? value[2] : value[1])
-				exit
-			}')"
-		case "$stat" in
-			1|5) return 0 ;;
-		esac
-	done
+	# AT+COPS? returns:
+	#   +COPS: <mode>,<format>,"<operator>",<act>
+	# An empty operator means the modem is not registered.
+	response="$(at_cmd 'AT+COPS?')"
+	line="$(printf '%s\n' "$response" | tr -d '\r' | grep '+COPS:' | head -n 1)"
+	[ -n "$line" ] || return 1
 
-	# Fallback for modems that only expose packet-switched attachment.
-	response="$(at_cmd 'AT+CGATT?')"
-	stat="$(printf '%s\n' "$response" | tr -d '\r' | awk '
-		/\+CGATT:/ {
-			line = $0
-			sub(/^[^:]*:/, "", line)
-			gsub(/ /, "", line)
-			print line
-			exit
-		}')"
-	[ "$stat" = 1 ]
+	line="${line#*:}"
+	oper="$(printf '%s' "$line" | awk -F',' '{print $3}')"
+	act="$(printf '%s' "$line" | awk -F',' '{print $4}')"
+	oper="${oper#\"}"
+	oper="${oper%\"}"
+	oper="$(printf '%s' "$oper" | tr -d ' ')"
+
+	[ -n "$oper" ] || return 1
+	case "$act" in
+		''|*[!0-9]*) ;;
+		*) [ "$act" -ge 0 ] 2>/dev/null && [ "$act" -le 15 ] 2>/dev/null || return 1 ;;
+	esac
+	return 0
 }
 
 modem_csq()
