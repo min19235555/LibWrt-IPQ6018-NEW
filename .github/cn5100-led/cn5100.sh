@@ -2,13 +2,13 @@
 #
 # ZMTel CN5100 status LED profile for QModem.
 #
-# red:lte4g  - boot / no usable cellular network
-# blue:lte5g - modem registered and signal is usable
-# green:signal-* - four-bar CSQ indicator
+# red:lte4g  - no internet (ping failed)
+# blue:lte5g - internet reachable (ping succeeded)
+# green:signal-* - RSRP bars read from QModem
 #
 # WiFi LEDs (green:wifi2g / green:wifi5g) are intentionally untouched.
 
-. /usr/share/qmodem/modem_util.sh
+. /usr/share/qmodem/led_scripts/connectivity.sh
 . /lib/functions.sh
 
 LED_RED="red:lte4g"
@@ -19,8 +19,7 @@ LED_SIGNAL_GOOD="green:signal-good"
 LED_SIGNAL_STRONG="green:signal-strong"
 
 ON_OFF="$1"
-AT_PORT=
-USE_UBUS_FLAG=
+MODEM_CFG=
 
 led_set()
 {
@@ -71,31 +70,35 @@ led_signal_level()
 	esac
 }
 
+led_signal_rsrp()
+{
+	local rsrp="$1"
+	local level=none
+
+	if [ -n "$rsrp" ]; then
+		level="$(awk -v v="$rsrp" 'BEGIN {
+			if (v >= -90) print "strong";
+			else if (v >= -100) print "good";
+			else if (v >= -110) print "normal";
+			else if (v >= -140) print "weak";
+		}')"
+		[ -n "$level" ] || level=none
+	fi
+	led_signal_level "$level"
+}
+
 led_status_red()
 {
 	led_set "$LED_BLUE" 0
 	led_set "$LED_RED" 1
-	led_signal_level none
+	led_signal_rsrp "$1"
 }
 
 led_status_blue()
 {
-	local rssi="$1"
-	local level=none
-
-	if [ "$rssi" -ge 20 ] 2>/dev/null; then
-		level=strong
-	elif [ "$rssi" -ge 15 ] 2>/dev/null; then
-		level=good
-	elif [ "$rssi" -ge 10 ] 2>/dev/null; then
-		level=normal
-	elif [ "$rssi" -ge 1 ] 2>/dev/null; then
-		level=weak
-	fi
-
 	led_set "$LED_RED" 0
 	led_set "$LED_BLUE" 1
-	led_signal_level "$level"
+	led_signal_rsrp "$1"
 }
 
 led_all_off()
@@ -107,16 +110,18 @@ led_all_off()
 
 find_modem()
 {
-	local section path metric selected selected_metric=256
+	local section path at_port metric selected selected_metric=256
 
-	AT_PORT=
-	USE_UBUS_FLAG=
+	MODEM_CFG=
 
 	for section in $(uci -q show qmodem | sed -n \
 		-e 's/^qmodem\.\([A-Za-z0-9_]*\)=modem-device$/\1/p' \
 		-e "s/^qmodem\.\([A-Za-z0-9_]*\)='modem-device'$/\1/p"); do
 		path="$(uci -q get "qmodem.${section}.path")"
 		[ -n "$path" ] && [ -e "$path" ] || continue
+
+		at_port="$(uci -q get "qmodem.${section}.at_port")"
+		[ -n "$at_port" ] || continue
 
 		metric="$(uci -q get "qmodem.${section}.metric")"
 		case "$metric" in
@@ -129,69 +134,40 @@ find_modem()
 	done
 
 	[ -n "$selected" ] || return 1
-	AT_PORT="$(uci -q get "qmodem.${selected}.at_port")"
-	[ -n "$AT_PORT" ] || return 1
-
-	case "$(uci -q get "qmodem.${selected}.use_ubus")" in
-		0) USE_UBUS_FLAG= ;;
-		*) USE_UBUS_FLAG=-u ;;
-	esac
+	MODEM_CFG="$selected"
 	return 0
 }
 
-at_cmd()
+modem_rsrp()
 {
-	[ -n "$AT_PORT" ] || return 1
-	use_ubus_flag="$USE_UBUS_FLAG"
-	at "$AT_PORT" "$1" 2>/dev/null
+	local json
+
+	[ -n "$MODEM_CFG" ] || return 1
+	json="$(/usr/share/qmodem/modem_ctrl.sh cell_info "$MODEM_CFG" 2>/dev/null)"
+	[ -n "$json" ] || return 1
+
+	printf '%s\n' "$json" | jq -r '
+		.modem_info[]?
+		| select((.key // "") == "RSRP")
+		| .value // empty
+	' 2>/dev/null | tr -d 'dBm ' | awk '
+		/^-?[0-9]+([.][0-9]+)?$/ {
+			value = $1 + 0
+			if (value < 0 && value > max)
+				max = value
+		}
+		END {
+			if (max > -999)
+				printf "%.0f\n", max
+		}'
 }
 
-modem_registered()
+internet_up()
 {
-	local response line oper act
-
-	# A missing or locked SIM cannot provide a usable network.
-	response="$(at_cmd 'AT+CPIN?')"
-	printf '%s\n' "$response" | grep -q 'CPIN: READY' || return 1
-
-	# AT+COPS? returns:
-	#   +COPS: <mode>,<format>,"<operator>",<act>
-	# An empty operator means the modem is not registered.
-	response="$(at_cmd 'AT+COPS?')"
-	line="$(printf '%s\n' "$response" | tr -d '\r' | grep '+COPS:' | head -n 1)"
-	[ -n "$line" ] || return 1
-
-	line="${line#*:}"
-	oper="$(printf '%s' "$line" | awk -F',' '{print $3}')"
-	act="$(printf '%s' "$line" | awk -F',' '{print $4}')"
-	oper="${oper#\"}"
-	oper="${oper%\"}"
-	oper="$(printf '%s' "$oper" | tr -d ' ')"
-
-	[ -n "$oper" ] || return 1
-	case "$act" in
-		''|*[!0-9]*) ;;
-		*) [ "$act" -ge 0 ] 2>/dev/null && [ "$act" -le 15 ] 2>/dev/null || return 1 ;;
-	esac
-	return 0
-}
-
-modem_csq()
-{
-	local response rssi
-
-	response="$(at_cmd 'AT+CSQ')"
-	rssi="$(printf '%s\n' "$response" | tr -d '\r' | awk -F'[:,]' '
-		/\+CSQ:/ {
-			gsub(/ /, "", $2)
-			print $2
-			exit
-		}')"
-	case "$rssi" in
-		''|*[!0-9]*) return 1 ;;
-	esac
-	[ "$rssi" -ge 1 ] 2>/dev/null && [ "$rssi" -le 31 ] 2>/dev/null || return 1
-	echo "$rssi"
+	qmodem_connectivity_ping 223.5.5.5 1 && return 0
+	qmodem_connectivity_ping 119.29.29.29 1 && return 0
+	qmodem_connectivity_ping 1.1.1.1 1 && return 0
+	return 1
 }
 
 if [ "$ON_OFF" = off ]; then
@@ -199,31 +175,32 @@ if [ "$ON_OFF" = off ]; then
 	exit 0
 fi
 
-# Red is the safe initial state while QModem has not reported yet.
-last_state=red
+last_internet=0
 failed_polls=0
-led_status_red
+led_status_red ""
 
 while true; do
-	rssi=
+	find_modem
+	rsrp="$(modem_rsrp)"
 
-	if find_modem && modem_registered; then
-		# Do not look at CSQ until registration has been established.
-		rssi="$(modem_csq)"
-	fi
-
-	if [ -n "$rssi" ]; then
+	if internet_up; then
+		internet=1
 		failed_polls=0
-		last_state=blue
-		led_status_blue "$rssi"
-	elif [ "$last_state" = blue ] && [ "$failed_polls" -lt 1 ]; then
-		# Hold blue for one poll so a single AT timeout does not flicker.
+	elif [ "$last_internet" = 1 ] && [ "$failed_polls" -lt 1 ]; then
+		# Hold blue for one poll so a single ping timeout does not flicker.
+		internet=1
 		failed_polls=$((failed_polls + 1))
 	else
+		internet=0
 		failed_polls=0
-		last_state=red
-		led_status_red
 	fi
 
+	if [ "$internet" = 1 ]; then
+		led_status_blue "$rsrp"
+	else
+		led_status_red "$rsrp"
+	fi
+
+	last_internet="$internet"
 	sleep 5
 done

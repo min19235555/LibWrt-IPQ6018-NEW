@@ -431,8 +431,7 @@ define Device/zmtel_cn5100
 	SOC := ipq6018
 	IMAGE_SIZE := 240m
 	DEVICE_PACKAGES := ipq-wifi-zmtel_cn5100 \
-		kmod-usb-serial-option kmod-usb-serial-qualcomm uqmi \
-		qmodem-cn5100-led
+		kmod-usb-serial-option kmod-usb-serial-qualcomm uqmi
 	IMAGES += factory.ubin
 	IMAGE/factory.ubin := append-ubi | qsdk-ipq-factory-nand
 endef

@@ -8,7 +8,7 @@ on:
     paths:
       - 'target/linux/qualcommax/**'
       - 'package/firmware/ipq-wifi/**'
-      - 'package/qmodem-cn5100-led/**'
+      - '.github/cn5100-led/**'
       - '.github/workflows/build-cn5100.yml'
       - '.github/cn5100.config'
 
@@ -56,6 +56,26 @@ jobs:
           ls -d feeds/qmodem/application/qmodem feeds/qmodem/luci/luci-app-qmodem-next
           echo '--- installed QModem packages ---'
           find package/feeds/qmodem -maxdepth 2 -name Makefile -print 2>/dev/null | sort | head -50 || true
+
+      - name: Install CN5100 QModem LED profile
+        run: |
+          install -Dm755 .github/cn5100-led/cn5100.sh \
+            feeds/qmodem/application/qmodem/files/usr/share/qmodem/led_scripts/cn5100.sh
+          install -Dm755 .github/cn5100-led/90-qmodem-led-cn5100 \
+            feeds/qmodem/application/qmodem/files/etc/uci-defaults/90-qmodem-led-cn5100
+          cat >> feeds/qmodem/application/qmodem/files/etc/config/qmodem_led <<'EOF'
+
+config network_detect 'cn5100'
+	option enabled '1'
+	option script 'cn5100'
+EOF
+          grep -q 'qmodem_led enable' \
+            feeds/qmodem/application/qmodem/files/etc/uci-defaults/luci-app-qmodem || \
+            echo '/etc/init.d/qmodem_led enable' \
+              >> feeds/qmodem/application/qmodem/files/etc/uci-defaults/luci-app-qmodem
+          test -x feeds/qmodem/application/qmodem/files/usr/share/qmodem/led_scripts/cn5100.sh
+          test -x feeds/qmodem/application/qmodem/files/etc/uci-defaults/90-qmodem-led-cn5100
+          tail -8 feeds/qmodem/application/qmodem/files/etc/config/qmodem_led
 
       - name: Add 7Dollar theme
         run: |
