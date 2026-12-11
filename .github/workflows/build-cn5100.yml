@@ -1,0 +1,155 @@
+name: Build ZMTel CN5100
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - cn5100-cloud-build
+    paths:
+      - 'target/linux/qualcommax/**'
+      - 'package/firmware/ipq-wifi/**'
+      - '.github/cn5100-led/**'
+      - '.github/workflows/build-cn5100.yml'
+      - '.github/cn5100.config'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo apt-get clean
+          df -h
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            ack antlr3 asciidoc autoconf automake autopoint binutils bison \
+            build-essential bzip2 ccache cmake cpio curl device-tree-compiler \
+            fastjar flex gawk gettext gcc-multilib g++-multilib git gperf \
+            haveged help2man intltool libc6-dev-i386 libelf-dev libglib2.0-dev \
+            libgmp3-dev libltdl-dev libmpc-dev libmpfr-dev libncurses5-dev \
+            libncursesw5-dev libreadline-dev libfuse-dev libssl-dev libtool \
+            lrzsz genisoimage msmtp nano ninja-build p7zip p7zip-full patch \
+            pkgconf python3 python3-pip libpython3-dev qemu-utils rsync scons \
+            squashfs-tools subversion swig texinfo uglifyjs upx-ucl unzip vim \
+            wget xmlto xxd zlib1g-dev
+
+      - name: Update feeds
+        run: |
+          ./scripts/feeds update -a
+          ./scripts/feeds install -a
+
+      - name: Install QModem feed packages
+        run: |
+          ./scripts/feeds install -a -p qmodem
+          ls -d feeds/qmodem/application/qmodem feeds/qmodem/luci/luci-app-qmodem-next
+          echo '--- installed QModem packages ---'
+          find package/feeds/qmodem -maxdepth 2 -name Makefile -print 2>/dev/null | sort | head -50 || true
+
+      - name: Install CN5100 QModem LED profile
+        run: |
+          install -Dm755 .github/cn5100-led/cn5100.sh \
+            feeds/qmodem/application/qmodem/files/usr/share/qmodem/led_scripts/cn5100.sh
+          install -Dm755 .github/cn5100-led/90-qmodem-led-cn5100 \
+            feeds/qmodem/application/qmodem/files/etc/uci-defaults/90-qmodem-led-cn5100
+          cat >> feeds/qmodem/application/qmodem/files/etc/config/qmodem_led <<'EOF'
+
+          config network_detect 'cn5100'
+          option enabled '1'
+          option script 'cn5100'
+          EOF
+          grep -q 'qmodem_led enable' \
+            feeds/qmodem/application/qmodem/files/etc/uci-defaults/luci-app-qmodem || \
+            echo '/etc/init.d/qmodem_led enable' \
+              >> feeds/qmodem/application/qmodem/files/etc/uci-defaults/luci-app-qmodem
+          test -x feeds/qmodem/application/qmodem/files/usr/share/qmodem/led_scripts/cn5100.sh
+          test -x feeds/qmodem/application/qmodem/files/etc/uci-defaults/90-qmodem-led-cn5100
+          tail -8 feeds/qmodem/application/qmodem/files/etc/config/qmodem_led
+
+      - name: Add 7Dollar theme
+        run: |
+          rm -rf package/luci-theme-7dollar
+          git clone --depth 1 https://github.com/itsmaiGe/luci-theme-7dollar.git package/luci-theme-7dollar
+          rm -rf package/luci-theme-7dollar/.git
+          test -f package/luci-theme-7dollar/Makefile
+
+      - name: Add Aurora theme
+        run: |
+          rm -rf package/luci-theme-aurora
+          git clone --depth 1 https://github.com/eamonxg/luci-theme-aurora.git package/luci-theme-aurora
+          rm -rf package/luci-theme-aurora/.git
+          test -f package/luci-theme-aurora/Makefile
+
+      - name: Trim QModem to Fibocom QMI driver
+        run: |
+          # CN5100 uses Fibocom 2cb7:0104 (qmi_wwan_f).
+          # qmi_wwan_q would make qca-nss-ecm enable RAWIP and reference
+          # nss_rmnet_rx_get_ifnum, which is not exported on ipq60xx.
+          sed -i '/PACKAGE_qmodem_INCLUDE_vendor-qmi-wwan:kmod-qmi_wwan_q/d' feeds/qmodem/application/qmodem/Makefile
+          sed -i '/PACKAGE_qmodem_INCLUDE_vendor-qmi-wwan:kmod-qmi_wwan_s/d' feeds/qmodem/application/qmodem/Makefile
+          grep -n 'vendor-qmi-wwan' feeds/qmodem/application/qmodem/Makefile
+
+      - name: Add Fibocom FG150-AE support
+        run: |
+          python3 - <<'PY'
+          import json
+          p = 'feeds/qmodem/application/qmodem/files/usr/share/qmodem/modem_support.json'
+          with open(p) as f:
+              data = json.load(f)
+          for section in ('usb', 'pcie'):
+              entries = data['modem_support'][section]
+              if 'fm150-ae' in entries and 'fg150-ae' not in entries:
+                  entries['fg150-ae'] = json.loads(json.dumps(entries['fm150-ae']))
+          with open(p, 'w') as f:
+              json.dump(data, f, indent=4, ensure_ascii=False)
+              f.write('\n')
+          PY
+          python3 - <<'PY'
+          p = 'feeds/qmodem/application/qmodem/files/usr/share/qmodem/vendor/fibocom.sh'
+          with open(p) as f:
+              s = f.read()
+          s = s.replace('fm150|fm150-*) return 1 ;;', 'fm150|fm150-*|fg150|fg150-*) return 1 ;;')
+          with open(p, 'w') as f:
+              f.write(s)
+          PY
+          grep -n 'fg150' feeds/qmodem/application/qmodem/files/usr/share/qmodem/vendor/fibocom.sh
+          python3 -c "import json; d=json.load(open('feeds/qmodem/application/qmodem/files/usr/share/qmodem/modem_support.json')); print({k: 'fg150-ae' in d['modem_support'][k] for k in ('usb','pcie')})"
+
+      - name: Prepare config
+        run: |
+          cp .github/cn5100.config .config
+          make defconfig
+          grep -E 'CONFIG_TARGET_qualcommax|DEVICE_zmtel_cn5100' .config || true
+          grep -E 'CONFIG_PACKAGE_(qmodem|luci-app-qmodem-next|qmodem-smsd|sms-forwarder-next|luci-i18n-qmodem-next|luci-theme-argon|luci-theme-7dollar|luci-theme-aurora)' .config || true
+          for pkg in qmodem luci-app-qmodem-next luci-theme-argon luci-theme-7dollar luci-theme-aurora; do
+            grep -q "^CONFIG_PACKAGE_${pkg}=y" .config || { echo "ERROR: ${pkg} not selected"; exit 1; }
+          done
+
+      - name: Download sources
+        run: make download -j8
+
+      - name: Build firmware
+        run: |
+          set -o pipefail
+          make -j"$(nproc)" V=s 2>&1 | tee build.log
+
+      - name: Upload images and log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zmtel-cn5100-images
+          path: |
+            bin/targets/qualcommax/ipq60xx/*
+            build.log
+          if-no-files-found: warn

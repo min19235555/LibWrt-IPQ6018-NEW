@@ -1,0 +1,558 @@
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.0 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] percpu: Embedded 20 pages/cpu s43864 r8192 d29864 u81920
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: detected: Spectre-v4
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: console=ttyMSM0,115200n8 ubi.mtd=rootfs root=mtd:ubi_rootfs rootfstype=squashfs rootwait ubi.mtd=rootfs root=mtd:ubi_rootfs rootfstype=squashfs rootwait root=/dev/ubiblock0_1 swiotlb=1
+[    0.000000] Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 262144
+[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.000000] software IO TLB: area num 4.
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size roundup to 1MB
+[    0.000000] software IO TLB: mapped [mem 0x000000007eb00000-0x000000007ec00000] (1MB)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000]  Trampoline variant of Tasks RCU enabled.
+[    0.000000]  Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.000000] RCU Tasks Trace: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv2m: range[mem 0x0b00a000-0x0b00affc], SPI[448:479]
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.000000] arch_timer: cp15 and mmio timer(s) running at 24.00MHz (virt/virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[    0.000001] sched_clock: 56 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[    0.000097] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=240000)
+[    0.000110] pid_max: default: 32768 minimum: 301
+[    0.005436] Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.005451] Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.010650] rcu: Hierarchical SRCU implementation.
+[    0.010659] rcu:     Max phase no-delay instances is 1000.
+[    0.010951] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.011359] smp: Bringing up secondary CPUs ...
+[    0.012018] Detected VIPT I-cache on CPU1
+[    0.012126] CPU1: Booted secondary processor 0x0000000001 [0x51af8014]
+[    0.012878] Detected VIPT I-cache on CPU2
+[    0.012953] CPU2: Booted secondary processor 0x0000000002 [0x51af8014]
+[    0.013665] Detected VIPT I-cache on CPU3
+[    0.013735] CPU3: Booted secondary processor 0x0000000003 [0x51af8014]
+[    0.013816] smp: Brought up 1 node, 4 CPUs
+[    0.013825] SMP: Total of 4 processors activated.
+[    0.013829] CPU: All CPU(s) started at EL1
+[    0.013833] CPU features: detected: 32-bit EL0 Support
+[    0.013838] CPU features: detected: CRC32 instructions
+[    0.013880] alternatives: applying system-wide alternatives
+[    0.014063] CPU features: emulated: Privileged Access Never (PAN) using TTBR0_EL1 switching
+[    0.014346] Memory: 894028K/1048576K available (8768K kernel code, 898K rwdata, 2848K rodata, 960K init, 283K bss, 151064K reserved, 0K cma-reserved)
+[    0.022989] futex hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    0.023116] 29280 pages in range for non-PLT usage
+[    0.023121] 520800 pages in range for PLT usage
+[    0.025295] pinctrl core: initialized pinctrl subsystem
+[    0.027672] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.028405] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+[    0.028444] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.028479] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.028912] thermal_sys: Registered thermal governor 'step_wise'
+[    0.028973] cpuidle: using governor menu
+[    0.029240] ASID allocator initialised with 65536 entries
+[    0.035990] /soc@0/interrupt-controller@b000000: Fixed dependency cycle(s) with /soc@0/interrupt-controller@b000000
+[    0.102256] SCSI subsystem initialized
+[    0.102475] usbcore: registered new interface driver usbfs
+[    0.102520] usbcore: registered new interface driver hub
+[    0.102562] usbcore: registered new device driver usb
+[    0.102863] qcom_scm: convention: smc arm 64
+[    0.105012] clocksource: Switched to clocksource arch_sys_counter
+[    0.108320] NET: Registered PF_INET protocol family
+[    0.108464] IP idents hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.111044] tcp_listen_portaddr_hash hash table entries: 512 (order: 1, 8192 bytes, linear)
+[    0.111110] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.111126] TCP established hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.111211] TCP bind hash table entries: 8192 (order: 6, 262144 bytes, linear)
+[    0.111480] TCP: Hash tables configured (established 8192 bind 8192)
+[    0.111827] MPTCP token hash table entries: 1024 (order: 3, 24576 bytes, linear)
+[    0.112001] UDP hash table entries: 512 (order: 2, 16384 bytes, linear)
+[    0.112040] UDP-Lite hash table entries: 512 (order: 2, 16384 bytes, linear)
+[    0.112386] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.112438] PCI: CLS 0 bytes, default 64
+[    0.114110] workingset: timestamp_bits=46 max_order=18 bucket_order=0
+[    0.114858] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.114865] jffs2: version 2.2 (NAND) (SUMMARY) (LZMA) (RTIME) (CMODE_PRIORITY) (c) 2001-2006 Red Hat, Inc.
+[    0.121592] qcom-qmp-usb-phy 78000.ssphy: supply vdda-phy not found, using dummy regulator
+[    0.121775] qcom-qmp-usb-phy 78000.ssphy: supply vdda-pll not found, using dummy regulator
+[    0.123201] qcom-qusb2-phy 59000.qusb: supply vdd not found, using dummy regulator
+[    0.123340] qcom-qusb2-phy 59000.qusb: supply vdda-pll not found, using dummy regulator
+[    0.123384] qcom-qusb2-phy 59000.qusb: supply vdda-phy-dpdm not found, using dummy regulator
+[    0.123796] qcom-qusb2-phy 79000.qusb: supply vdd not found, using dummy regulator
+[    0.123964] qcom-qusb2-phy 79000.qusb: supply vdda-pll not found, using dummy regulator
+[    0.124008] qcom-qusb2-phy 79000.qusb: supply vdda-phy-dpdm not found, using dummy regulator
+[    0.126180] qcom-pcie 20000000.pcie: host bridge /soc@0/pcie@20000000 ranges:
+[    0.126242] qcom-pcie 20000000.pcie:       IO 0x0020200000..0x002020ffff -> 0x0000000000
+[    0.126270] qcom-pcie 20000000.pcie:      MEM 0x0020220000..0x002fffffff -> 0x0020220000
+[    0.132490] Serial: 8250/16550 driver, 2 ports, IRQ sharing disabled
+[    0.133546] msm_serial 78b1000.serial: msm_serial: detected port #0
+[    0.133649] msm_serial 78b1000.serial: uartclk = 1843199
+[    0.134053] 78b1000.serial: ttyMSM0 at MMIO 0x78b1000 (irq = 21, base_baud = 115199) is a MSM
+[    0.134133] msm_serial: console setup on port #0
+[    0.134198] printk: legacy console [ttyMSM0] enabled
+[    0.246564] qcom-pcie 20000000.pcie: iATU: unroll T, 8 ob, 8 ib, align 4K, limit 1024G
+[    0.254837] msm_serial: driver initialized
+[    1.028431] loop: module loaded
+[    1.029752] nand: device found, Manufacturer ID: 0x2c, Chip ID: 0xaa
+[    1.030391] nand: Micron MT29F2G08ABBGAH4
+[    1.037199] nand: 256 MiB, SLC, erase size: 128 KiB, page size: 2048, OOB size: 128
+[    1.040907] nand: WARNING: qcom_nand.0: the ECC used on your system (4b/512B) is too weak compared to the one required by the NAND chip (8b/512B)
+[    1.063942] i2c_dev: i2c /dev entries driver
+[    1.069611] sdhci: Secure Digital Host Controller Interface driver
+[    1.069655] sdhci: Copyright(c) Pierre Ossman
+[    1.074691] sdhci-pltfm: SDHCI platform and OF driver helper
+[    1.079988] qcom_rng e3000.qrng: TRNG support not detected
+[    1.088099] remoteproc remoteproc0: releasing cd00000.remoteproc
+[    1.092572] NET: Registered PF_INET6 protocol family
+[    1.097707] Segment Routing with IPv6
+[    1.101300] In-situ OAM (IOAM) with IPv6
+[    1.104890] NET: Registered PF_PACKET protocol family
+[    1.108934] l2tp_core: L2TP core driver, V2.0
+[    1.113753] l2tp_netlink: L2TP netlink interface
+[    1.118143] 8021q: 802.1Q VLAN Support v1.8
+[    1.162151] nand: device found, Manufacturer ID: 0x2c, Chip ID: 0xaa
+[    1.162195] nand: Micron MT29F2G08ABBGAH4
+[    1.168198] nand: 256 MiB, SLC, erase size: 128 KiB, page size: 2048, OOB size: 128
+[    1.171522] nand: WARNING: qcom_nand.0: the ECC used on your system (4b/512B) is too weak compared to the one required by the NAND chip (8b/512B)
+[    1.179255] 22 qcomsmem partitions found on MTD device qcom_nand.0
+[    1.192171] Creating 22 MTD partitions on "qcom_nand.0":
+[    1.198235] 0x000000000000-0x000000180000 : "0:sbl1"
+[    1.205442] 0x000000180000-0x0000001a0000 : "0:mibib"
+[    1.209191] 0x0000001a0000-0x0000001e0000 : "0:bootconfig"
+[    1.214199] 0x0000001e0000-0x000000220000 : "0:bootconfig1"
+[    1.219652] 0x000000560000-0x0000008a0000 : "0:qsee"
+[    1.227317] 0x000000220000-0x000000560000 : "0:qsee_1"
+[    1.232501] 0x0000008c0000-0x0000008e0000 : "0:devcfg"
+[    1.235142] 0x0000008a0000-0x0000008c0000 : "0:devcfg_1"
+[    1.240277] 0x000000960000-0x0000009e0000 : "0:rpm"
+[    1.246108] 0x0000008e0000-0x000000960000 : "0:rpm_1"
+[    1.250635] 0x000000a00000-0x000000a20000 : "0:cdt"
+[    1.255607] 0x0000009e0000-0x000000a00000 : "0:cdt_1"
+[    1.260216] 0x000000a20000-0x000000a40000 : "0:appsblenv"
+[    1.265044] qcom-pcie 20000000.pcie: Phy link never came up
+[    1.265464] 0x000000b80000-0x000000cc0000 : "0:appsbl"
+[    1.270556] qcom-pcie 20000000.pcie: PCI host bridge to bus 0000:00
+[    1.277121] 0x000000a40000-0x000000b80000 : "0:appsbl_1"
+[    1.280871] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    1.288481] 0x000000cc0000-0x000000d40000 : "0:art"
+[    1.292581] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    1.298756] 0x000000000000-0x000003c00000 : "rootfs"
+[    1.302652] pci_bus 0000:00: root bus resource [mem 0x20220000-0x2fffffff]
+[    1.314119] pci 0000:00:00.0: [17cb:1003] type 01 class 0x060400 PCIe Root Port
+[    1.320732] pci 0000:00:00.0: BAR 0 [mem 0x00000000-0x00000fff]
+[    1.327931] pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+[    1.333816] pci 0000:00:00.0:   bridge window [io  0x0000-0x0fff]
+[    1.339034] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
+[    1.345287] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
+[    1.352107] pci 0000:00:00.0: PME# supported from D0 D3hot D3cold
+[    1.354241] mtd: setting mtd16 (rootfs) as root device
+[    1.362477] pci 0000:00:00.0: BAR 0 [mem 0x20220000-0x20220fff]: assigned
+[    1.366590] mtdsplit: error occured while reading from "rootfs"
+[    1.370886] pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+[    1.377814] 0x000003c00000-0x000007800000 : "rootfs_1"
+[    1.383473] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[    1.393883] pci_bus 0000:00: resource 5 [mem 0x20220000-0x2fffffff]
+[    1.402366] pcieport 0000:00:00.0: PME: Signaling with IRQ 26
+[    1.405949] pcieport 0000:00:00.0: AER: enabled with IRQ 26
+[    1.434044] 0x000007800000-0x000007900000 : "factory"
+[    1.435373] 0x000007900000-0x000007a00000 : "hwsw_cfg"
+[    1.439284] 0x000007a00000-0x000007b00000 : "user_cfg"
+[    1.444348] 0x000007b00000-0x000007c00000 : "zone"
+[    1.459855] cpufreq: cpufreq_online: CPU0: Running at unlisted initial frequency: 799999 KHz, changing to: 864000 KHz
+[    1.462040] remoteproc remoteproc0: cd00000.remoteproc is available
+[    1.469846] ubi0: attaching mtd16
+[    1.476297] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 0:0, read only 64 bytes, retry
+[    1.479570] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 0:0, read only 64 bytes, retry
+[    1.490522] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 0:0, read only 64 bytes, retry
+[    1.501734] ubi0 error: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 0:0, read 64 bytes
+[    1.512185] CPU: 3 UID: 0 PID: 1 Comm: swapper/0 Not tainted 6.12.118 #0
+[    1.512193] Hardware name: ZMTel CN5100 (DT)
+[    1.512197] Call trace:
+[    1.512199]  dump_backtrace.part.0+0xbc/0xc8
+[    1.512210]  show_stack+0x18/0x24
+[    1.512217]  dump_stack_lvl+0x5c/0x7c
+[    1.512223]  dump_stack+0x18/0x24
+[    1.512227]  ubi_io_read+0x11c/0x30c
+[    1.512234]  ubi_io_read_ec_hdr+0x50/0x214
+[    1.512241]  ubi_attach+0x3f0/0x1300
+[    1.512249]  ubi_attach_mtd_dev+0x434/0xa94
+[    1.512255]  ubi_init_attach+0xac/0x28c
+[    1.512264]  do_one_initcall+0x50/0x210
+[    1.512269]  kernel_init_freeable+0x21c/0x278
+[    1.512276]  kernel_init+0x20/0x120
+[    1.512284]  ret_from_fork+0x10/0x20
+[    1.580887] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 1:0, read only 64 bytes, retry
+[    1.585119] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 1:0, read only 64 bytes, retry
+[    1.595977] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 1:0, read only 64 bytes, retry
+[    1.607099] ubi0 error: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 1:0, read 64 bytes
+[    1.617645] CPU: 1 UID: 0 PID: 1 Comm: swapper/0 Not tainted 6.12.118 #0
+[    1.617651] Hardware name: ZMTel CN5100 (DT)
+[    1.617654] Call trace:
+[    1.617655]  dump_backtrace.part.0+0xbc/0xc8
+[    1.617663]  show_stack+0x18/0x24
+[    1.617668]  dump_stack_lvl+0x5c/0x7c
+[    1.617673]  dump_stack+0x18/0x24
+[    1.617676]  ubi_io_read+0x11c/0x30c
+[    1.617681]  ubi_io_read_ec_hdr+0x50/0x214
+[    1.617687]  ubi_attach+0x3f0/0x1300
+[    1.617693]  ubi_attach_mtd_dev+0x434/0xa94
+[    1.617698]  ubi_init_attach+0xac/0x28c
+[    1.617705]  do_one_initcall+0x50/0x210
+[    1.617709]  kernel_init_freeable+0x21c/0x278
+[    1.617714]  kernel_init+0x20/0x120
+[    1.617719]  ret_from_fork+0x10/0x20
+[    1.618274] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 1:2048, read only 64 bytes, retry
+[    1.690586] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 1:2048, read only 64 bytes, retry
+[    1.701791] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 1:2048, read only 64 bytes, retry
+[    1.713166] ubi0 error: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 1:2048, read 64 bytes
+[    1.723982] CPU: 1 UID: 0 PID: 1 Comm: swapper/0 Not tainted 6.12.118 #0
+[    1.723987] Hardware name: ZMTel CN5100 (DT)
+[    1.723989] Call trace:
+[    1.723991]  dump_backtrace.part.0+0xbc/0xc8
+[    1.723997]  show_stack+0x18/0x24
+[    1.724002]  dump_stack_lvl+0x5c/0x7c
+[    1.724006]  dump_stack+0x18/0x24
+[    1.724009]  ubi_io_read+0x11c/0x30c
+[    1.724014]  ubi_io_read_vid_hdr+0x54/0x20c
+[    1.724020]  ubi_attach+0x488/0x1300
+[    1.724026]  ubi_attach_mtd_dev+0x434/0xa94
+[    1.724030]  ubi_init_attach+0xac/0x28c
+[    1.724036]  do_one_initcall+0x50/0x210
+[    1.724040]  kernel_init_freeable+0x21c/0x278
+[    1.724045]  kernel_init+0x20/0x120
+[    1.724049]  ret_from_fork+0x10/0x20
+[    1.724697] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 2:0, read only 64 bytes, retry
+[    1.797190] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 2:0, read only 64 bytes, retry
+[    1.808042] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 2:0, read only 64 bytes, retry
+[    1.819154] ubi0 error: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 2:0, read 64 bytes
+[    1.829713] CPU: 1 UID: 0 PID: 1 Comm: swapper/0 Not tainted 6.12.118 #0
+[    1.829718] Hardware name: ZMTel CN5100 (DT)
+[    1.829720] Call trace:
+[    1.829722]  dump_backtrace.part.0+0xbc/0xc8
+[    1.829728]  show_stack+0x18/0x24
+[    1.829733]  dump_stack_lvl+0x5c/0x7c
+[    1.829737]  dump_stack+0x18/0x24
+[    1.829740]  ubi_io_read+0x11c/0x30c
+[    1.829746]  ubi_io_read_ec_hdr+0x50/0x214
+[    1.829751]  ubi_attach+0x3f0/0x1300
+[    1.829757]  ubi_attach_mtd_dev+0x434/0xa94
+[    1.829761]  ubi_init_attach+0xac/0x28c
+[    1.829767]  do_one_initcall+0x50/0x210
+[    1.829771]  kernel_init_freeable+0x21c/0x278
+[    1.829775]  kernel_init+0x20/0x120
+[    1.829780]  ret_from_fork+0x10/0x20
+[    1.830340] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 2:2048, read only 64 bytes, retry
+[    1.902656] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 2:2048, read only 64 bytes, retry
+[    1.913863] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 2:2048, read only 64 bytes, retry
+[    1.925240] ubi0 error: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 2:2048, read 64 bytes
+[    1.936048] CPU: 1 UID: 0 PID: 1 Comm: swapper/0 Not tainted 6.12.118 #0
+[    1.936053] Hardware name: ZMTel CN5100 (DT)
+[    1.936055] Call trace:
+[    1.936057]  dump_backtrace.part.0+0xbc/0xc8
+[    1.936063]  show_stack+0x18/0x24
+[    1.936068]  dump_stack_lvl+0x5c/0x7c
+[    1.936071]  dump_stack+0x18/0x24
+[    1.936075]  ubi_io_read+0x11c/0x30c
+[    1.936080]  ubi_io_read_vid_hdr+0x54/0x20c
+[    1.936086]  ubi_attach+0x488/0x1300
+[    1.936091]  ubi_attach_mtd_dev+0x434/0xa94
+[    1.936096]  ubi_init_attach+0xac/0x28c
+[    1.936102]  do_one_initcall+0x50/0x210
+[    1.936105]  kernel_init_freeable+0x21c/0x278
+[    1.936110]  kernel_init+0x20/0x120
+[    1.936115]  ret_from_fork+0x10/0x20
+[    1.936750] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 3:0, read only 64 bytes, retry
+[    2.009249] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 3:0, read only 64 bytes, retry
+[    2.020103] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 3:0, read only 64 bytes, retry
+[    2.031216] ubi0 error: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 3:0, read 64 bytes
+[    2.041776] CPU: 1 UID: 0 PID: 1 Comm: swapper/0 Not tainted 6.12.118 #0
+[    2.041781] Hardware name: ZMTel CN5100 (DT)
+[    2.041783] Call trace:
+[    2.041785]  dump_backtrace.part.0+0xbc/0xc8
+[    2.041791]  show_stack+0x18/0x24
+[    2.041797]  dump_stack_lvl+0x5c/0x7c
+[    2.041800]  dump_stack+0x18/0x24
+[    2.041804]  ubi_io_read+0x11c/0x30c
+[    2.041809]  ubi_io_read_ec_hdr+0x50/0x214
+[    2.041814]  ubi_attach+0x3f0/0x1300
+[    2.041820]  ubi_attach_mtd_dev+0x434/0xa94
+[    2.041824]  ubi_init_attach+0xac/0x28c
+[    2.041830]  do_one_initcall+0x50/0x210
+[    2.041834]  kernel_init_freeable+0x21c/0x278
+[    2.041838]  kernel_init+0x20/0x120
+[    2.041843]  ret_from_fork+0x10/0x20
+[    2.042395] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 3:2048, read only 64 bytes, retry
+[    2.114730] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 3:2048, read only 64 bytes, retry
+[    2.125922] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 3:2048, read only 64 bytes, retry
+[    2.137297] ubi0 error: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 3:2048, read 64 bytes
+[    2.148114] CPU: 1 UID: 0 PID: 1 Comm: swapper/0 Not tainted 6.12.118 #0
+[    2.148119] Hardware name: ZMTel CN5100 (DT)
+[    2.148121] Call trace:
+[    2.148122]  dump_backtrace.part.0+0xbc/0xc8
+[    2.148128]  show_stack+0x18/0x24
+[    2.148134]  dump_stack_lvl+0x5c/0x7c
+[    2.148137]  dump_stack+0x18/0x24
+[    2.148141]  ubi_io_read+0x11c/0x30c
+[    2.148146]  ubi_io_read_vid_hdr+0x54/0x20c
+[    2.148152]  ubi_attach+0x488/0x1300
+[    2.148157]  ubi_attach_mtd_dev+0x434/0xa94
+[    2.148162]  ubi_init_attach+0xac/0x28c
+[    2.148168]  do_one_initcall+0x50/0x210
+[    2.148171]  kernel_init_freeable+0x21c/0x278
+[    2.148176]  kernel_init+0x20/0x120
+[    2.148181]  ret_from_fork+0x10/0x20
+[    2.148813] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 4:0, read only 64 bytes, retry
+[    2.221316] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 4:0, read only 64 bytes, retry
+[    2.232173] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 4:0, read only 64 bytes, retry
+[    2.243286] ubi0 error: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 4:0, read 64 bytes
+[    2.253842] CPU: 1 UID: 0 PID: 1 Comm: swapper/0 Not tainted 6.12.118 #0
+[    2.253847] Hardware name: ZMTel CN5100 (DT)
+[    2.253849] Call trace:
+[    2.253851]  dump_backtrace.part.0+0xbc/0xc8
+[    2.253857]  show_stack+0x18/0x24
+[    2.253862]  dump_stack_lvl+0x5c/0x7c
+[    2.253866]  dump_stack+0x18/0x24
+[    2.253869]  ubi_io_read+0x11c/0x30c
+[    2.253874]  ubi_io_read_ec_hdr+0x50/0x214
+[    2.253880]  ubi_attach+0x3f0/0x1300
+[    2.253886]  ubi_attach_mtd_dev+0x434/0xa94
+[    2.253890]  ubi_init_attach+0xac/0x28c
+[    2.253896]  do_one_initcall+0x50/0x210
+[    2.253900]  kernel_init_freeable+0x21c/0x278
+[    2.253904]  kernel_init+0x20/0x120
+[    2.253909]  ret_from_fork+0x10/0x20
+[    2.254468] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 4:2048, read only 64 bytes, retry
+[    2.326793] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 4:2048, read only 64 bytes, retry
+[    2.337993] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 4:2048, read only 64 bytes, retry
+[    2.349366] ubi0 error: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 4:2048, read 64 bytes
+[    2.360180] CPU: 1 UID: 0 PID: 1 Comm: swapper/0 Not tainted 6.12.118 #0
+[    2.360185] Hardware name: ZMTel CN5100 (DT)
+[    2.360187] Call trace:
+[    2.360189]  dump_backtrace.part.0+0xbc/0xc8
+[    2.360195]  show_stack+0x18/0x24
+[    2.360200]  dump_stack_lvl+0x5c/0x7c
+[    2.360203]  dump_stack+0x18/0x24
+[    2.360207]  ubi_io_read+0x11c/0x30c
+[    2.360213]  ubi_io_read_vid_hdr+0x54/0x20c
+[    2.360218]  ubi_attach+0x488/0x1300
+[    2.360224]  ubi_attach_mtd_dev+0x434/0xa94
+[    2.360229]  ubi_init_attach+0xac/0x28c
+[    2.360234]  do_one_initcall+0x50/0x210
+[    2.360238]  kernel_init_freeable+0x21c/0x278
+[    2.360242]  kernel_init+0x20/0x120
+[    2.360247]  ret_from_fork+0x10/0x20
+[    2.360882] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 5:0, read only 64 bytes, retry
+[    2.433377] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 5:0, read only 64 bytes, retry
+[    2.444235] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 5:0, read only 64 bytes, retry
+[    2.455348] ubi0 error: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 5:0, read 64 bytes
+[    2.465909] CPU: 1 UID: 0 PID: 1 Comm: swapper/0 Not tainted 6.12.118 #0
+[    2.465914] Hardware name: ZMTel CN5100 (DT)
+[    2.465916] Call trace:
+[    2.465917]  dump_backtrace.part.0+0xbc/0xc8
+[    2.465923]  show_stack+0x18/0x24
+[    2.465929]  dump_stack_lvl+0x5c/0x7c
+[    2.465932]  dump_stack+0x18/0x24
+[    2.465936]  ubi_io_read+0x11c/0x30c
+[    2.465941]  ubi_io_read_ec_hdr+0x50/0x214
+[    2.465946]  ubi_attach+0x3f0/0x1300
+[    2.465952]  ubi_attach_mtd_dev+0x434/0xa94
+[    2.465957]  ubi_init_attach+0xac/0x28c
+[    2.465962]  do_one_initcall+0x50/0x210
+[    2.465966]  kernel_init_freeable+0x21c/0x278
+[    2.465971]  kernel_init+0x20/0x120
+[    2.465975]  ret_from_fork+0x10/0x20
+[    2.466529] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 5:2048, read only 64 bytes, retry
+[    2.538854] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 5:2048, read only 64 bytes, retry
+[    2.550056] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 5:2048, read only 64 bytes, retry
+[    2.561427] ubi0 error: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 5:2048, read 64 bytes
+[    2.572245] CPU: 1 UID: 0 PID: 1 Comm: swapper/0 Not tainted 6.12.118 #0
+[    2.572250] Hardware name: ZMTel CN5100 (DT)
+[    2.572252] Call trace:
+[    2.572254]  dump_backtrace.part.0+0xbc/0xc8
+[    2.572260]  show_stack+0x18/0x24
+[    2.572265]  dump_stack_lvl+0x5c/0x7c
+[    2.572268]  dump_stack+0x18/0x24
+[    2.572272]  ubi_io_read+0x11c/0x30c
+[    2.572277]  ubi_io_read_vid_hdr+0x54/0x20c
+[    2.572283]  ubi_attach+0x488/0x1300
+[    2.572288]  ubi_attach_mtd_dev+0x434/0xa94
+[    2.572293]  ubi_init_attach+0xac/0x28c
+[    2.572299]  do_one_initcall+0x50/0x210
+[    2.572302]  kernel_init_freeable+0x21c/0x278
+[    2.572307]  kernel_init+0x20/0x120
+[    2.572311]  ret_from_fork+0x10/0x20
+[    2.572945] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 6:0, read only 64 bytes, retry
+[    2.645449] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 6:0, read only 64 bytes, retry
+[    2.656308] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 6:0, read only 64 bytes, retry
+[    2.667419] ubi0 error: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 6:0, read 64 bytes
+[    2.677973] CPU: 1 UID: 0 PID: 1 Comm: swapper/0 Not tainted 6.12.118 #0
+[    2.677978] Hardware name: ZMTel CN5100 (DT)
+[    2.677980] Call trace:
+[    2.677982]  dump_backtrace.part.0+0xbc/0xc8
+[    2.677988]  show_stack+0x18/0x24
+[    2.677993]  dump_stack_lvl+0x5c/0x7c
+[    2.677997]  dump_stack+0x18/0x24
+[    2.678000]  ubi_io_read+0x11c/0x30c
+[    2.678005]  ubi_io_read_ec_hdr+0x50/0x214
+[    2.678011]  ubi_attach+0x3f0/0x1300
+[    2.678016]  ubi_attach_mtd_dev+0x434/0xa94
+[    2.678021]  ubi_init_attach+0xac/0x28c
+[    2.678027]  do_one_initcall+0x50/0x210
+[    2.678031]  kernel_init_freeable+0x21c/0x278
+[    2.678035]  kernel_init+0x20/0x120
+[    2.678040]  ret_from_fork+0x10/0x20
+[    2.678600] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 6:2048, read only 64 bytes, retry
+[    2.750920] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 6:2048, read only 64 bytes, retry
+[    2.762126] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 6:2048, read only 64 bytes, retry
+[    2.773500] ubi0 error: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 6:2048, read 64 bytes
+[    2.784312] CPU: 1 UID: 0 PID: 1 Comm: swapper/0 Not tainted 6.12.118 #0
+[    2.784318] Hardware name: ZMTel CN5100 (DT)
+[    2.784320] Call trace:
+[    2.784321]  dump_backtrace.part.0+0xbc/0xc8
+[    2.784327]  show_stack+0x18/0x24
+[    2.784332]  dump_stack_lvl+0x5c/0x7c
+[    2.784336]  dump_stack+0x18/0x24
+[    2.784339]  ubi_io_read+0x11c/0x30c
+[    2.784345]  ubi_io_read_vid_hdr+0x54/0x20c
+[    2.784350]  ubi_attach+0x488/0x1300
+[    2.784356]  ubi_attach_mtd_dev+0x434/0xa94
+[    2.784361]  ubi_init_attach+0xac/0x28c
+[    2.784366]  do_one_initcall+0x50/0x210
+[    2.784370]  kernel_init_freeable+0x21c/0x278
+[    2.784374]  kernel_init+0x20/0x120
+[    2.784379]  ret_from_fork+0x10/0x20
+[    2.853140] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 7:0, read only 64 bytes, retry
+[    2.857515] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 7:0, read only 64 bytes, retry
+[    2.868379] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 7:0, read only 64 bytes, retry
+[    2.879511] ubi0 error: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 7:0, read 64 bytes
+[    2.890047] CPU: 1 UID: 0 PID: 1 Comm: swapper/0 Not tainted 6.12.118 #0
+[    2.890054] Hardware name: ZMTel CN5100 (DT)
+[    2.890057] Call trace:
+[    2.890059]  dump_backtrace.part.0+0xbc/0xc8
+[    2.890067]  show_stack+0x18/0x24
+[    2.890074]  dump_stack_lvl+0x5c/0x7c
+[    2.890079]  dump_stack+0x18/0x24
+[    2.890083]  ubi_io_read+0x11c/0x30c
+[    2.890091]  ubi_io_read_ec_hdr+0x50/0x214
+[    2.890098]  ubi_attach+0x3f0/0x1300
+[    2.890106]  ubi_attach_mtd_dev+0x434/0xa94
+[    2.890112]  ubi_init_attach+0xac/0x28c
+[    2.890120]  do_one_initcall+0x50/0x210
+[    2.890125]  kernel_init_freeable+0x21c/0x278
+[    2.890131]  kernel_init+0x20/0x120
+[    2.890137]  ret_from_fork+0x10/0x20
+[    2.890721] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 7:2048, read only 64 bytes, retry
+[    2.962979] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 7:2048, read only 64 bytes, retry
+[    2.974186] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 7:2048, read only 64 bytes, retry
+[    2.985560] ubi0 error: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 7:2048, read 64 bytes
+[    2.996377] CPU: 1 UID: 0 PID: 1 Comm: swapper/0 Not tainted 6.12.118 #0
+[    2.996382] Hardware name: ZMTel CN5100 (DT)
+[    2.996384] Call trace:
+[    2.996386]  dump_backtrace.part.0+0xbc/0xc8
+[    2.996392]  show_stack+0x18/0x24
+[    2.996397]  dump_stack_lvl+0x5c/0x7c
+[    2.996400]  dump_stack+0x18/0x24
+[    2.996404]  ubi_io_read+0x11c/0x30c
+[    2.996409]  ubi_io_read_vid_hdr+0x54/0x20c
+[    2.996414]  ubi_attach+0x488/0x1300
+[    2.996420]  ubi_attach_mtd_dev+0x434/0xa94
+[    2.996425]  ubi_init_attach+0xac/0x28c
+[    2.996431]  do_one_initcall+0x50/0x210
+[    2.996434]  kernel_init_freeable+0x21c/0x278
+[    2.996439]  kernel_init+0x20/0x120
+[    2.996443]  ret_from_fork+0x10/0x20
+[    2.997075] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 8:0, read only 64 bytes, retry
+[    3.069589] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 8:0, read only 64 bytes, retry
+[    3.080438] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 8:0, read only 64 bytes, retry
+[    3.091551] ubi0 error: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 8:0, read 64 bytes
+[    3.102105] CPU: 1 UID: 0 PID: 1 Comm: swapper/0 Not tainted 6.12.118 #0
+[    3.102110] Hardware name: ZMTel CN5100 (DT)
+[    3.102112] Call trace:
+[    3.102114]  dump_backtrace.part.0+0xbc/0xc8
+[    3.102120]  show_stack+0x18/0x24
+[    3.102125]  dump_stack_lvl+0x5c/0x7c
+[    3.102129]  dump_stack+0x18/0x24
+[    3.102132]  ubi_io_read+0x11c/0x30c
+[    3.102137]  ubi_io_read_ec_hdr+0x50/0x214
+[    3.102143]  ubi_attach+0x3f0/0x1300
+[    3.102148]  ubi_attach_mtd_dev+0x434/0xa94
+[    3.102153]  ubi_init_attach+0xac/0x28c
+[    3.102159]  do_one_initcall+0x50/0x210
+[    3.102163]  kernel_init_freeable+0x21c/0x278
+[    3.102167]  kernel_init+0x20/0x120
+[    3.102172]  ret_from_fork+0x10/0x20
+[    3.102729] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 8:2048, read only 64 bytes, retry
+[    3.175052] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 8:2048, read only 64 bytes, retry
+[    3.186258] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 8:2048, read only 64 bytes, retry
+[    3.197630] ubi0 error: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 8:2048, read 64 bytes
+[    3.208443] CPU: 1 UID: 0 PID: 1 Comm: swapper/0 Not tainted 6.12.118 #0
+[    3.208448] Hardware name: ZMTel CN5100 (DT)
+[    3.208450] Call trace:
+[    3.208452]  dump_backtrace.part.0+0xbc/0xc8
+[    3.208458]  show_stack+0x18/0x24
+[    3.208463]  dump_stack_lvl+0x5c/0x7c
+[    3.208466]  dump_stack+0x18/0x24
+[    3.208470]  ubi_io_read+0x11c/0x30c
+[    3.208475]  ubi_io_read_vid_hdr+0x54/0x20c
+[    3.208481]  ubi_attach+0x488/0x1300
+[    3.208486]  ubi_attach_mtd_dev+0x434/0xa94
+[    3.208491]  ubi_init_attach+0xac/0x28c
+[    3.208497]  do_one_initcall+0x50/0x210
+[    3.208500]  kernel_init_freeable+0x21c/0x278
+[    3.208505]  kernel_init+0x20/0x120
+[    3.208510]  ret_from_fork+0x10/0x20
+[    3.209144] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 9:0, read only 64 bytes, retry
+[    3.281640] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 9:0, read only 64 bytes, retry
+[    3.292498] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 9:0, read only 64 bytes, retry
+[    3.303611] ubi0 error: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 9:0, read 64 bytes
+[    3.314172] CPU: 1 UID: 0 PID: 1 Comm: swapper/0 Not tainted 6.12.118 #0
+[    3.314177] Hardware name: ZMTel CN5100 (DT)
+[    3.314179] Call trace:
+[    3.314181]  dump_backtrace.part.0+0xbc/0xc8
+[    3.314187]  show_stack+0x18/0x24
+[    3.314192]  dump_stack_lvl+0x5c/0x7c
+[    3.314196]  dump_stack+0x18/0x24
+[    3.314199]  ubi_io_read+0x11c/0x30c
+[    3.314204]  ubi_io_read_ec_hdr+0x50/0x214
+[    3.314210]  ubi_attach+0x3f0/0x1300
+[    3.314215]  ubi_attach_mtd_dev+0x434/0xa94
+[    3.314220]  ubi_init_attach+0xac/0x28c
+[    3.314226]  do_one_initcall+0x50/0x210
+[    3.314230]  kernel_init_freeable+0x21c/0x278
+[    3.314234]  kernel_init+0x20/0x120
+[    3.314239]  ret_from_fork+0x10/0x20
+[    3.314792] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 9:2048, read only 64 bytes, retry
+[    3.387120] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 9:2048, read only 64 bytes, retry
+[    3.398318] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 9:2048, read only 64 bytes, retry
+[    3.409690] ubi0 error: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 9:2048, read 64 bytes
+[    3.420511] CPU: 1 UID: 0 PID: 1 Comm: swapper/0 Not tainted 6.12.118 #0
+[    3.420517] Hardware name: ZMTel CN5100 (DT)
+[    3.420519] Call trace:
+[    3.420520]  dump_backtrace.part.0+0xbc/0xc8
+[    3.420526]  show_stack+0x18/0x24
+[    3.420531]  dump_stack_lvl+0x5c/0x7c
+[    3.420535]  dump_stack+0x18/0x24
+[    3.420538]  ubi_io_read+0x11c/0x30c
+[    3.420544]  ubi_io_read_vid_hdr+0x54/0x20c
+[    3.420549]  ubi_attach+0x488/0x1300
+[    3.420555]  ubi_attach_mtd_dev+0x434/0xa94
+[    3.420560]  ubi_init_attach+0xac/0x28c
+[    3.420565]  do_one_initcall+0x50/0x210
+[    3.420569]  kernel_init_freeable+0x21c/0x278
+[    3.420573]  kernel_init+0x20/0x120
+[    3.420578]  ret_from_fork+0x10/0x20
+[    3.421210] ubi0 warning: ubi_io_read: error -74 (ECC error) while reading 64 bytes from PEB 10:0, read only 64 bytes, retry
+[    3.493711]

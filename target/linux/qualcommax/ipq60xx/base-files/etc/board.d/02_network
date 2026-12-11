@@ -29,8 +29,12 @@ ipq60xx_setup_interfaces()
 	linksys,mr7500|\
 	link,nn6000-v2|\
 	kt,ar06-012h|\
+	smawave,srs821|\
 	yuncore,fap650)
 		ucidef_set_interfaces_lan_wan "lan1 lan2 lan3 lan4" "wan"
+		;;
+	zmtel,cn5100)
+		ucidef_set_interface_lan "lan1 lan2"
 		;;
 	netgear,wax214)
 		ucidef_set_interfaces_lan_wan "lan"
@@ -71,6 +75,10 @@ ipq60xx_setup_macs()
 	case $board in
 	alfa-network,ap120c-ax)
 		label_mac=$(mtd_get_mac_binary 0:ART 12)
+		;;
+	zmtel,cn5100)
+		label_mac=$(mtd_get_mac_binary 0:ART 18)
+		lan_mac=$label_mac
 		;;
 	qihoo,360v6)
 		lan_mac=$(mtd_get_mac_ascii factory lanMac)
