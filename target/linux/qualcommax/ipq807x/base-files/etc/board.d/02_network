@@ -134,13 +134,8 @@ ipq807x_setup_macs()
 		label_mac=$wan_mac
 		;;
 	tcl,hh500e)
-		if [ -n "$(find_mtd_part 0:art)" ]; then
-			wan_mac=$(mtd_get_mac_text 0:art 0 12)
-			if [ -n "$wan_mac" ]; then
-				lan_mac=$(macaddr_add "$wan_mac" 1)
-				label_mac=$wan_mac
-			fi
-		fi
+		wan_mac=$(mtd_get_mac_text 0:art 0 12)
+		[ -n "$wan_mac" ] && lan_mac=$(macaddr_add "$wan_mac" 1) && label_mac=$wan_mac
 		;;
 	esac
 

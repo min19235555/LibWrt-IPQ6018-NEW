@@ -443,9 +443,9 @@ define Device/tcl_hh500e
 	IMAGES += factory.bin
 	IMAGE/factory.bin := append-ubi | qsdk-ipq-factory-nand
 	DEVICE_PACKAGES := ipq-wifi-tcl_hh500e kmod-mhi-bus kmod-mhi-pci-generic \
-		kmod-mhi-net kmod-mhi-wwan-ctrl kmod-usb-serial-option \
-		kmod-usb-serial-qualcomm kmod-usb-net-qmi-wwan kmod-usb-net-cdc-mbim \
-		uqmi
+		kmod-mhi-net kmod-mhi-wwan-ctrl kmod-mhi-wwan-mbim \
+		kmod-usb-serial-option kmod-usb-serial-qualcomm \
+		kmod-usb-net-qmi-wwan uqmi
 endef
 TARGET_DEVICES += tcl_hh500e
 
