@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - cn5100-cloud-build
+      - 25.12-nss
     paths:
       - 'target/linux/qualcommax/**'
       - 'package/firmware/ipq-wifi/**'
