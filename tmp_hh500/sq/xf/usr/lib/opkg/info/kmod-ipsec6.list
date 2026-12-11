@@ -1,0 +1,5 @@
+/lib/modules/5.4.164/esp6.ko
+/lib/modules/5.4.164/ipcomp6.ko
+/lib/modules/5.4.164/xfrm6_tunnel.ko
+/etc/modules.d/32-ipsec6
+/lib/modules/5.4.164/ah6.ko

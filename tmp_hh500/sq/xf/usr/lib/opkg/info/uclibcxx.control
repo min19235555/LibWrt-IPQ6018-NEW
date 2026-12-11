@@ -1,0 +1,10 @@
+Package: uclibcxx
+Version: 0.2.5-3
+Depends: libc
+Source: package/libs/uclibc++
+SourceName: uclibcxx
+License: LGPL-2.1-or-later
+Section: libs
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 68311
+Description:  C++ library for embedded systems

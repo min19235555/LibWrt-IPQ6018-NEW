@@ -1,0 +1,9 @@
+Package: shellsync
+Version: 0.2-2
+Depends: libc, libpthread, kmod-macvlan
+Source: package/lean/shellsync
+SourceName: shellsync
+Section: opt
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 1775
+Description:  A tool to sync different shell scripts.Based on syncppp patch by morfast.

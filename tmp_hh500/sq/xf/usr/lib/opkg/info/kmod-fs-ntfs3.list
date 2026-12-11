@@ -1,0 +1,2 @@
+/etc/modules.d/fs-ntfs3
+/lib/modules/5.4.164/ntfs3.ko

@@ -1,0 +1,9 @@
+Package: AdGuardHome
+Version: v0.106.3-2
+Depends: libc
+Source: package/lean/AdGuardHome
+SourceName: AdGuardHome
+Section: net
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 8319084
+Description:  Network-wide ads & trackers blocking DNS server

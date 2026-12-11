@@ -1,0 +1,9 @@
+Package: luci-theme-netgear
+Version: unknown-3
+Depends: libc
+Source: package/lean/luci-theme-netgear
+SourceName: luci-theme-netgear
+Section: luci
+Architecture: all
+Installed-Size: 232849
+Description:  Netgear Theme

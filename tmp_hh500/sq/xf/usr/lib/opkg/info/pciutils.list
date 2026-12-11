@@ -1,0 +1,4 @@
+/usr/sbin/lspci
+/usr/sbin/setpci
+/usr/share/pci.ids
+/usr/sbin/update-pciids

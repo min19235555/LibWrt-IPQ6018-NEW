@@ -1,0 +1,10 @@
+Package: luci-proto-3x
+Version: 1.0-1
+Depends: libc
+Source: package/wo/rooter/0protocols/luci-proto-3x
+SourceName: luci-proto-3x
+Section: net
+Maintainer: Dairyman
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 2438
+Description:  This package contains LuCI support for 3x

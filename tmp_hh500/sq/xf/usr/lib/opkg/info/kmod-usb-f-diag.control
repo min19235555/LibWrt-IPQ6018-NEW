@@ -1,0 +1,9 @@
+Package: kmod-usb-f-diag
+Version: 5.4.164+1-1
+Depends: kernel (=5.4.164-1-e5b61e47a7ff0c7c7755b0d5c314b376), kmod-usb-lib-composite, kmod-usb-configfs, kmod-usb-core
+Source: qca/feeds/platform_utils/platform_drivers
+SourceName: kmod-usb-f-diag
+Section: kernel
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 6731
+Description:  USB DIAG

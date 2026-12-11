@@ -1,0 +1,11 @@
+Package: hd-idle
+Version: 1.05-2
+Depends: libc
+Source: qca/feeds/packages/utils/hd-idle
+SourceName: hd-idle
+License: GPL-2.0
+Section: utils
+Maintainer: Lim Guo Wei <limguowei@gmail.com>
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 4757
+Description:  hd-idle is a utility program for spinning-down external disks after a period of idle time.

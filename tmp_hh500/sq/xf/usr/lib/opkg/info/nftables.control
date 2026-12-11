@@ -1,0 +1,11 @@
+Package: nftables
+Version: 0.9.2-1
+Depends: libc, kmod-nft-core, libnftnl11
+Source: package/network/utils/nftables
+SourceName: nftables
+License: GPL-2.0
+Section: net
+Maintainer: Steven Barth <steven@midlink.org>
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 199079
+Description:  nftables packet filtering userspace utility

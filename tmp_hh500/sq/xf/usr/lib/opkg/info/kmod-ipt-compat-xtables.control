@@ -1,0 +1,11 @@
+Package: kmod-ipt-compat-xtables
+Version: 5.4.164+2.14-9
+Depends: kernel (=5.4.164-1-e5b61e47a7ff0c7c7755b0d5c314b376), kmod-ipt-core, kmod-ip6tables
+Source: qca/feeds/packages/net/xtables-addons
+SourceName: kmod-ipt-compat-xtables
+License: GPL-2.0
+Section: kernel
+Maintainer: Jo-Philipp Wich <jo@mein.io>
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 878
+Description:  API compatibilty layer netfilter module

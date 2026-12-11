@@ -1,0 +1,13 @@
+Package: rp-pppoe-server
+Version: 3.12-7
+Depends: libc, rp-pppoe-common, ppp-mod-pppoe
+Source: qca/feeds/packages/net/rp-pppoe
+SourceName: rp-pppoe-server
+License: LGPL-2.0-or-later
+Section: net
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 24474
+Description:  Dubbed RP-PPPoE, this open-source product is ideal for Linux users with
+ a DSL "modem" whose Internet service provider uses PPPoE.
+ 
+ This package contains pppoe-server.

@@ -1,0 +1,10 @@
+Package: ext-sms
+Version: 1.000-1
+Depends: libc
+Source: package/wo/rooter/0basicsupport/ext-sms
+SourceName: ext-sms
+Section: utils
+Maintainer: Created by DM/makefile by Cobia@whirlpool
+Architecture: all
+Installed-Size: 14120
+Description:  Helper scripts to install SMS on ROOter

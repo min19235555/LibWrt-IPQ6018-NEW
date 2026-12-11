@@ -1,0 +1,7 @@
+/etc/sysctl.d/qca-nss-drv.conf
+/lib/debug/qca-nss-drv
+/lib/modules/5.4.164/qca-nss-drv.ko
+/etc/modules.d/32-qca-nss-drv
+/etc/init.d/qca-nss-drv
+/etc/config/nss
+/etc/hotplug.d/firmware/10-qca-nss-fw

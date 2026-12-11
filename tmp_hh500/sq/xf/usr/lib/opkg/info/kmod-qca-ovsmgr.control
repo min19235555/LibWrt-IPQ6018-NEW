@@ -1,0 +1,9 @@
+Package: kmod-qca-ovsmgr
+Version: 5.4.164+g2764cf9-2
+Depends: kernel (=5.4.164-1-e5b61e47a7ff0c7c7755b0d5c314b376), kmod-openvswitch
+Source: qca/feeds/nss-host/qca-ovsmgr
+SourceName: kmod-qca-ovsmgr
+Section: kernel
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 20401
+Description:  Kernel driver for NSS OpenVSwitch manager

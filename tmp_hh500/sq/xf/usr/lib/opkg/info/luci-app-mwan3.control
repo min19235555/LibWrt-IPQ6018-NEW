@@ -1,0 +1,11 @@
+Package: luci-app-mwan3
+Version: git-21.280.14233-9b796b1-1
+Depends: libc, mwan3, libuci-lua, luci-mod-admin-full, luci-app-firewall, luci-lib-nixio
+Source: qca/feeds/luci/applications/luci-app-mwan3
+SourceName: luci-app-mwan3
+License: GPLv2
+Section: luci
+Maintainer: Aedan Renner <chipdankly@gmail.com> Florian Eckert <fe@dev.tdt.de>
+Architecture: all
+Installed-Size: 10886
+Description:  LuCI support for the MWAN3 multiwan hotplug script

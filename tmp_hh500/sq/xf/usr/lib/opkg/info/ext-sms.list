@@ -1,0 +1,14 @@
+/usr/lib/sms/smsread.lua
+/usr/lib/sms/toggle.sh
+/usr/lib/sms/pack7bit.lua
+/usr/lib/sms/delsms.sh
+/usr/lib/sms/sys2sms.sh
+/usr/lib/sms/utf8togsm.lua
+/usr/lib/sms/smsout.lua
+/usr/lib/lua/luci/controller/sms.lua
+/usr/lib/sms/smsout.sh
+/usr/lib/sms/sendsms.sh
+/usr/lib/sms/processsms
+/usr/lib/lua/luci/view/rooter/sms.htm
+/usr/lib/sms/sys2sms.lua
+/usr/lib/sms/sendsms.lua

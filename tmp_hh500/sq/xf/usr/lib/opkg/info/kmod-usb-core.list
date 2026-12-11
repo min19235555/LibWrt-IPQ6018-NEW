@@ -1,0 +1,4 @@
+/etc/modules.d/20-usb-core
+/lib/modules/5.4.164/usbcore.ko
+/lib/modules/5.4.164/usb-common.ko
+/etc/modules-boot.d/20-usb-core

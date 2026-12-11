@@ -1,0 +1,2 @@
+/etc/modules.d/90-pcie_mhi
+/lib/modules/5.4.164/pcie_mhi.ko

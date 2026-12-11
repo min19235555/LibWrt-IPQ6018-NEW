@@ -1,0 +1,9 @@
+Package: qti-mfg-provision
+Version: 1.0-1
+Depends: libc, libjson-c2, qti-encrypt
+Source: qca/feeds/afc/qti-mfg-provision
+SourceName: qti-mfg-provision
+Section: qti-mfg-provision
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 2739
+Description:  QTI MFG PROVISIONING

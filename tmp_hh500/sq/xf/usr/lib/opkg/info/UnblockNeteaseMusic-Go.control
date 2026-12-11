@@ -1,0 +1,11 @@
+Package: UnblockNeteaseMusic-Go
+Version: 0.2.13
+Depends: libc
+Source: package/lean/UnblockNeteaseMusic-Go
+SourceName: UnblockNeteaseMusic-Go
+License: GPL-3.0
+Section: multimedia
+Maintainer: Tianling Shen <cnsztl@immortalwrt.org>
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 2282869
+Description:  Revive Netease Cloud Music (Golang)

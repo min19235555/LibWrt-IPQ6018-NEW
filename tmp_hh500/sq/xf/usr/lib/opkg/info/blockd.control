@@ -1,0 +1,11 @@
+Package: blockd
+Version: 2022-06-02-93369be0
+Depends: libc, block-mount, fstools, libubus20210603, kmod-fs-autofs4, libblobmsg-json, libjson-c2
+Source: package/system/fstools
+SourceName: blockd
+License: GPL-2.0
+Section: base
+Maintainer: John Crispin <john@phrozen.org>
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 6781
+Description:  Block device automounting

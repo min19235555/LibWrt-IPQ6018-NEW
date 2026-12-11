@@ -1,0 +1,14 @@
+Package: libwolfssl30
+Version: 5.1.1-stable-2
+Depends: libc
+Provides: libcyassl, libwolfssl, libcyassl30
+Source: package/libs/wolfssl
+SourceName: libwolfssl
+License: GPL-2.0-or-later
+LicenseFiles: LICENSING COPYING
+Section: libs
+Maintainer: Eneas U de Queiroz <cotequeiroz@gmail.com>
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 473177
+Description:  wolfSSL (formerly CyaSSL) is an SSL library optimized for small
+ footprint, both on disk and for memory use.

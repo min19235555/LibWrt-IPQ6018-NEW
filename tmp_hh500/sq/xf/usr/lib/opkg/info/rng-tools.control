@@ -1,0 +1,13 @@
+Package: rng-tools
+Version: 6.6-1
+Depends: libc, libsysfs2
+Source: qca/feeds/packages/utils/rng-tools
+SourceName: rng-tools
+License: GPLv2
+Section: utils
+Maintainer: Nathaniel Wesley Filardo <nwfilardo@gmail.com>
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 39258
+Description:  Daemon for adding entropy to kernel entropy pool. By default it uses
+ /dev/urandom as the source but the init script can be modified
+ to use a hardware source like /dev/hwrng if present

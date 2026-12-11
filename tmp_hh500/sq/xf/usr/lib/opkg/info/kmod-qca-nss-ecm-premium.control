@@ -1,0 +1,10 @@
+Package: kmod-qca-nss-ecm-premium
+Version: 5.4.164+g4c39b23-1
+Depends: kernel (=5.4.164-1-e5b61e47a7ff0c7c7755b0d5c314b376), kmod-qca-nss-drv, iptables-mod-extra, kmod-ipt-conntrack, kmod-pppoe, kmod-qca-ovsmgr, kmod-qca-mcs, kmod-nat46, kmod-l2tp, kmod-pppol2tp, kmod-pptp, kmod-qca-nss-sfe, kmod-bonding
+Provides: kmod-qca-nss-ecm
+Source: qca/feeds/nss-host/qca-nss-ecm
+SourceName: kmod-qca-nss-ecm-premium
+Section: kernel
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 475545
+Description:  QCA NSS Enhanced Connection Manager (ECM) (with premium features)

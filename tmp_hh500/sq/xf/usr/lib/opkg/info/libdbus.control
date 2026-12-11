@@ -1,0 +1,10 @@
+Package: libdbus
+Version: 1.13.12-1
+Depends: libc, libpthread
+Source: qca/feeds/packages/utils/dbus
+SourceName: libdbus
+License: AFL-2.1
+Section: utils
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 118336
+Description:  Simple interprocess messaging system (library)

@@ -1,0 +1,14 @@
+Package: libcap-bin
+Version: 2.63
+Depends: libc, libcap
+Source: qca/feeds/packages/libs/libcap
+SourceName: libcap-bin
+License: GPL-2.0-only
+LicenseFiles: License
+Section: libs
+Maintainer: Paul Wassi <p.wassi@gmx.at>
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 21698
+Description:  Linux capabilities
+ .
+ This package contains the libcap utilities.

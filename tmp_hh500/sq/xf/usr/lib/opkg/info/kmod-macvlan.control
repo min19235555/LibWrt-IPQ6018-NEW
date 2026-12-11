@@ -1,0 +1,11 @@
+Package: kmod-macvlan
+Version: 5.4.164-1
+Depends: kernel (=5.4.164-1-e5b61e47a7ff0c7c7755b0d5c314b376)
+Source: package/kernel/linux
+SourceName: kmod-macvlan
+License: GPL-2.0
+Section: kernel
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 9439
+Description:  A kernel module which allows one to create virtual interfaces that
+ map packets to or from specific MAC addresses to a particular interface

@@ -1,0 +1,9 @@
+Package: luci-app-wol
+Version: git-21.280.14233-9b796b1-1
+Depends: libc, etherwake
+Source: qca/feeds/luci/applications/luci-app-wol
+SourceName: luci-app-wol
+Section: luci
+Architecture: all
+Installed-Size: 1247
+Description:  LuCI Support for Wake-on-LAN

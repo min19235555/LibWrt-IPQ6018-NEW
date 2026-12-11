@@ -1,0 +1,8 @@
+/usr/lib/lua/luci/model/cbi/syncdial.lua
+/bin/genwancfg
+/etc/hotplug.d/iface/01-mvifcreate
+/usr/lib/lua/luci/view/syncdial/redial_button.htm
+/etc/uci-defaults/luci-syncdial
+/usr/lib/lua/luci/controller/syncdial.lua
+/etc/config/syncdial
+/etc/hotplug.d/iface/01-dialcheck

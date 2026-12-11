@@ -1,0 +1,9 @@
+Package: ntfs3-mount
+Version: 2
+Depends: libc, kmod-fs-ntfs3
+Source: package/lean/ntfs3-mount
+SourceName: ntfs3-mount
+Section: utils
+Architecture: all
+Installed-Size: 201
+Description:  NTFS mount script for Paragon NTFS3 driver

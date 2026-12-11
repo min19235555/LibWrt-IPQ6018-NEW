@@ -1,0 +1,9 @@
+Package: luci-theme-ifit
+Version: 20200706-0
+Depends: libc
+Source: package/lean/luci-theme-ifit
+SourceName: luci-theme-ifit
+Section: luci
+Architecture: all
+Installed-Size: 2119577
+Description:  Infinity Freedom Theme

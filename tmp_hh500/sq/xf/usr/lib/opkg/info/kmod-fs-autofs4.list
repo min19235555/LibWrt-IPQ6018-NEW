@@ -1,0 +1,2 @@
+/lib/modules/5.4.164/autofs4.ko
+/etc/modules.d/30-fs-autofs4

@@ -1,0 +1,9 @@
+Package: qca-diag
+Version: g-1
+Depends: libc, libpthread
+Source: qca/feeds/qca-platform-utils/qca-diag
+SourceName: qca-diag
+Section: QCA
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 65464
+Description:  QCA Linux diag software

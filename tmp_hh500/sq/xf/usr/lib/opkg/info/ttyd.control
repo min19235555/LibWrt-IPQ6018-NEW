@@ -1,0 +1,12 @@
+Package: ttyd
+Version: 1.5.2-2
+Depends: libc, libopenssl1.1, libjson-c2, libpthread, libwebsockets-full
+Source: qca/feeds/packages/utils/ttyd
+SourceName: ttyd
+License: MIT
+LicenseFiles: LICENSE
+Section: utils
+Maintainer: Shuanglei Tao <tsl0922@gmail.com>
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 197851
+Description:  ttyd is a command-line tool for sharing terminal over the web.

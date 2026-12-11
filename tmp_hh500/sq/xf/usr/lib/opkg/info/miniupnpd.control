@@ -1,0 +1,11 @@
+Package: miniupnpd
+Version: 2.2.0-5
+Depends: libc, iptables, libip4tc2, libip6tc2, ip6tables, libuuid1, libcap
+Source: qca/feeds/packages/net/miniupnpd
+SourceName: miniupnpd
+License: BSD-3-Clause
+LicenseFiles: LICENSE
+Section: net
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 72614
+Description:  Lightweight UPnP IGD, NAT-PMP & PCP daemon

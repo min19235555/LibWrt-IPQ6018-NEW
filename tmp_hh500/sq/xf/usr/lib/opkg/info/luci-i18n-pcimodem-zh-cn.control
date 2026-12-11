@@ -1,0 +1,9 @@
+Package: luci-i18n-pcimodem-zh-cn
+Version: unknown-1
+Depends: libc, luci-app-pcimodem
+Source: package/wo/luci-app-pcimodem
+SourceName: luci-i18n-pcimodem-zh-cn
+Section: luci
+Architecture: all
+Installed-Size: 516
+Description:  Translation for luci-app-pcimodem - 简体中文 (Simplified Chinese)

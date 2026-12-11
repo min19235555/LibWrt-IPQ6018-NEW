@@ -1,0 +1,2 @@
+/etc/modules.d/58-qca-nss-drv-qdisc
+/lib/modules/5.4.164/qca-nss-qdisc.ko

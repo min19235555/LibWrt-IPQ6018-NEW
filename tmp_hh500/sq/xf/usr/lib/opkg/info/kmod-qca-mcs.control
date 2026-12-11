@@ -1,0 +1,10 @@
+Package: kmod-qca-mcs
+Version: 5.4.164+g31f5cd4-1
+Depends: kernel (=5.4.164-1-e5b61e47a7ff0c7c7755b0d5c314b376), kmod-qca-ovsmgr
+Source: qca/feeds/qca-mcs/qca-mcs-lkm
+SourceName: kmod-qca-mcs
+Section: kernel
+Maintainer: Qualcomm Atheros, Inc.
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 27279
+Description:  This package installs the IGMP/MLD Snooping Module

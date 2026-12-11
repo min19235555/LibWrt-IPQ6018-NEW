@@ -1,0 +1,23 @@
+#!/bin/sh /etc/rc.common
+#
+# Copyright (c) 2020-2021 Qualcomm Technologies, Inc.
+# All Rights Reserved.
+# Confidential and Proprietary - Qualcomm Technologies, Inc.
+#
+
+. /lib/wifi/qcawificfg80211.sh
+START=14
+
+boot() {
+	[ -e /tmp/.wifi-config-done ] && {
+		return
+	}
+	/sbin/wifi config > /tmp/wireless.tmp
+	[ -s /tmp/wireless.tmp ] && {
+		cat /tmp/wireless.tmp >> /etc/config/wireless
+	}
+	rm -f /tmp/wireless.tmp
+
+	touch /tmp/.wifi-config-done
+}
+

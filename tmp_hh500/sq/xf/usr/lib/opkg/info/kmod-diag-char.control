@@ -1,0 +1,9 @@
+Package: kmod-diag-char
+Version: 5.4.164+1-1
+Depends: kernel (=5.4.164-1-e5b61e47a7ff0c7c7755b0d5c314b376), kmod-lib-crc-ccitt, kmod-usb-f-diag, kmod-usb-core
+Source: qca/feeds/platform_utils/platform_drivers
+SourceName: kmod-diag-char
+Section: kernel
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 128152
+Description:  CHAR DIAG

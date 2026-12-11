@@ -1,0 +1,9 @@
+Package: luci-theme-edge
+Version: 2.4-20201128
+Depends: libc
+Source: package/lean/luci-theme-edge
+SourceName: luci-theme-edge
+Section: luci
+Architecture: all
+Installed-Size: 198004
+Description:  Edge_new kenzo

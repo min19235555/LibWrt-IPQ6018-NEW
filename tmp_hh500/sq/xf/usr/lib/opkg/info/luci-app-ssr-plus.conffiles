@@ -1,0 +1,11 @@
+/etc/config/shadowsocksr
+/etc/ssrplus/netflix.list
+/etc/ssrplus/black.list
+/etc/ssrplus/ad.conf
+/etc/ssrplus/gfw_base.conf
+/etc/ssrplus/gfw_list.conf
+/etc/ssrplus/oversea_list.conf
+/etc/ssrplus/netflixip.list
+/etc/ssrplus/china_ssr.txt
+/etc/ssrplus/deny.list
+/etc/ssrplus/white.list

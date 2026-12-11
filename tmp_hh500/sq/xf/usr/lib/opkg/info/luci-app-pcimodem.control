@@ -1,0 +1,9 @@
+Package: luci-app-pcimodem
+Version: unknown-1
+Depends: libc
+Source: package/wo/luci-app-pcimodem
+SourceName: luci-app-pcimodem
+Section: luci
+Architecture: all
+Installed-Size: 1805
+Description:  Modem Server

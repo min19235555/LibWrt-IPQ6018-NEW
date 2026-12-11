@@ -1,0 +1,12 @@
+Package: rqmi
+Version: 2021-11-06-6f956265
+Depends: libc, libubox20191228, libblobmsg-json, kmod-usb-net, wwan
+Source: package/wo/rooter/0drivers/rqmi
+SourceName: rqmi
+License: GPL-2.0
+Section: net
+Maintainer: Matti Laakso <malaakso@elisanet.fi>
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 41716
+Description:  uqmi is a command line tool for controlling mobile broadband modems using
+ the QMI-protocol.

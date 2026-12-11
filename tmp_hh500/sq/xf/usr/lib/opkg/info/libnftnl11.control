@@ -1,0 +1,13 @@
+Package: libnftnl11
+Version: 1.1.4-1
+Depends: libc, libmnl0
+Provides: libnftnl
+Source: package/libs/libnftnl
+SourceName: libnftnl
+License: GPL-2.0+
+Section: libs
+Maintainer: Steven Barth <steven@midlink.org>
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 52052
+Description:  libnftnl is a userspace library providing a low-level netlink
+ programming interface (API) to the in-kernel nf_tables subsystem.

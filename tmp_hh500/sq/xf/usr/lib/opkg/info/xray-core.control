@@ -1,0 +1,13 @@
+Package: xray-core
+Version: 1.5.9-1
+Depends: libc, ca-bundle
+Source: package/helloworld/xray-core
+SourceName: xray-core
+License: MPL-2.0
+LicenseFiles: LICENSE
+Section: net
+Maintainer: Tianling Shen <cnsztl@immortalwrt.org>
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 6746522
+Description:  Xray, Penetrates Everything. It helps you to build your own computer network.
+ It secures your network connections and thus protects your privacy.

@@ -1,0 +1,9 @@
+Package: quectel-CM-5G
+Version: 1.0-1
+Depends: libc
+Source: package/wo/quectel_CM_5G
+SourceName: quectel-CM-5G
+Section: utils
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 71346
+Description:  quectel-CM-5G app building test

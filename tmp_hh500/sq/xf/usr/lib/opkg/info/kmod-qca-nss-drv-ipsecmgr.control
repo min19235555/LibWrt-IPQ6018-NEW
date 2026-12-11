@@ -1,0 +1,9 @@
+Package: kmod-qca-nss-drv-ipsecmgr
+Version: 5.4.164+ga735f0f-2
+Depends: kernel (=5.4.164-1-e5b61e47a7ff0c7c7755b0d5c314b376), kmod-qca-nss-drv, kmod-qca-nss-cfi-cryptoapi, kmod-qca-nss-drv-l2tpv2
+Source: qca/feeds/nss-host/qca-nss-clients
+SourceName: kmod-qca-nss-drv-ipsecmgr
+Section: kernel
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 26741
+Description:  Kernel driver for NSS (ipsec manager) - ipsecmgr

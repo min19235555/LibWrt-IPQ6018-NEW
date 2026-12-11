@@ -1,0 +1,9 @@
+Package: luci-app-smartdns
+Version: 1-3
+Depends: libc, smartdns
+Source: package/lean/luci-app-smartdns
+SourceName: luci-app-smartdns
+Section: luci
+Architecture: all
+Installed-Size: 4717
+Description:  Luci for smartdns server

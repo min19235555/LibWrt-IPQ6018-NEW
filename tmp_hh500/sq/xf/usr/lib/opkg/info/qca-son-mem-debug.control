@@ -1,0 +1,10 @@
+Package: qca-son-mem-debug
+Version: g-1
+Depends: libc
+Source: qca/feeds/qca-son-mem-debug/qca-son-mem-debug
+SourceName: qca-son-mem-debug
+Section: QCA
+Maintainer: Qualcomm Atheros, Inc.
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 12903
+Description:  This Package contains the QCA son memory debug

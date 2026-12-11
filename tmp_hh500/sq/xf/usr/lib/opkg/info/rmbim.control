@@ -1,0 +1,12 @@
+Package: rmbim
+Version: 2021-08-18-de562310
+Depends: libc, libubox20191228, kmod-usb-net, kmod-usb-net-cdc-mbim
+Source: package/wo/rooter/0drivers/rmbim
+SourceName: rmbim
+License: GPL-2.0
+Section: net
+Maintainer: John Crispin <john@phrozen.org>
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 18266
+Description:  rmbim is a command line tool for controlling mobile broadband modems using
+ the MBIM-protocol.

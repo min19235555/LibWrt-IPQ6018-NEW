@@ -1,0 +1,10 @@
+Package: luci-theme-bootstrap
+Version: git-21.280.14233-9b796b1-1
+Depends: libc
+Source: qca/feeds/luci/themes/luci-theme-bootstrap
+SourceName: luci-theme-bootstrap
+License: Apache-2.0
+Section: luci
+Architecture: all
+Installed-Size: 13685
+Description:  Bootstrap Theme (default)

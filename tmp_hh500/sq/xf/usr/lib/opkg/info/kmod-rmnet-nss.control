@@ -1,0 +1,9 @@
+Package: kmod-rmnet-nss
+Version: 5.4.164+gec6c502-1
+Depends: kernel (=5.4.164-1-e5b61e47a7ff0c7c7755b0d5c314b376), kmod-qca-nss-drv, kmod-rmnet-core
+Source: qca/feeds/lte-data-oss/rmnet-nss
+SourceName: kmod-rmnet-nss
+Section: kernel
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 3201
+Description:  RMNET NSS interface module

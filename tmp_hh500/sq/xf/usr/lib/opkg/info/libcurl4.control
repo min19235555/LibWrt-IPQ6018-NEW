@@ -1,0 +1,13 @@
+Package: libcurl4
+Version: 7.80.0
+Depends: libc, libwolfssl30, libnghttp2-14, ca-bundle
+Provides: libcurl
+Source: qca/feeds/packages/net/curl
+SourceName: libcurl
+License: MIT
+LicenseFiles: COPYING
+Section: libs
+Maintainer: Stan Grishin <stangri@melmac.ca>
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 154415
+Description:  A client-side URL transfer library

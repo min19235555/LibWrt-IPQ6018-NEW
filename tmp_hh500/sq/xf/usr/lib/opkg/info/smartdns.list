@@ -1,0 +1,7 @@
+/usr/sbin/smartdns
+/etc/smartdns/blacklist-ip.conf
+/etc/smartdns/anti-ad-smartdns.conf
+/etc/init.d/smartdns
+/etc/smartdns/address.conf
+/etc/smartdns/custom.conf
+/etc/config/smartdns

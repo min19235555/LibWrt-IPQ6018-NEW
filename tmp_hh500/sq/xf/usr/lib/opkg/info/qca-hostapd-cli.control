@@ -1,0 +1,11 @@
+Package: qca-hostapd-cli
+Version: g-1
+Depends: libc, librt, libnl200, libopenssl1.1, breakpad-wrapper, kmod-qca-nss-macsec
+Source: qca/feeds/qca/net/qca-hostap
+SourceName: qca-hostapd-cli
+Section: QCA
+Maintainer: Qualcomm Atheros
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 34951
+Description:  This package contains a command line utility to control the
+ IEEE 802.1x/WPA/EAP/RADIUS Authenticator.

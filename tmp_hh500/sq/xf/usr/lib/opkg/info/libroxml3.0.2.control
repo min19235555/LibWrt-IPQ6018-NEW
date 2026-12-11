@@ -1,0 +1,12 @@
+Package: libroxml3.0.2
+Version: 3.0.2-1
+Depends: libc
+Provides: libroxml
+Source: package/libs/libroxml
+SourceName: libroxml
+License: LGPL-2.1+
+Section: libs
+Maintainer: Felix Fietkau <nbd@nbd.name>
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 18959
+Description:  Minimum, easy-to-use, C implementation for xml file parsing

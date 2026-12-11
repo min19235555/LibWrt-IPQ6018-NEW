@@ -1,0 +1,11 @@
+Package: fstools
+Version: 2022-06-02-93369be0
+Depends: libc, ubox, ubi-utils
+Source: package/system/fstools
+SourceName: fstools
+License: GPL-2.0
+Section: base
+Maintainer: John Crispin <john@phrozen.org>
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 17772
+Description:  OpenWrt filesystem tools

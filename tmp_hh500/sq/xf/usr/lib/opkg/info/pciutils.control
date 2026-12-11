@@ -1,0 +1,13 @@
+Package: pciutils
+Version: 3.6.2-3
+Depends: libc, libkmod, libpci
+Source: qca/feeds/packages/utils/pciutils
+SourceName: pciutils
+License: GPL-2.0
+LicenseFiles: COPYING
+Section: utils
+Maintainer: Lucian Cristian <lucian.cristian@gmail.com>
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 314823
+Description:  contains collection of programs for inspecting and manipulating configuration
+ of PCI devices

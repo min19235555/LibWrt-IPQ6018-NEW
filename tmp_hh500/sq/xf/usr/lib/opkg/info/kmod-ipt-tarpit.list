@@ -1,0 +1,2 @@
+/etc/modules.d/ipt-tarpit
+/lib/modules/5.4.164/xt_TARPIT.ko

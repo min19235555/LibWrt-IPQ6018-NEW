@@ -1,0 +1,5 @@
+/usr/sbin/acfg_set_profile
+/usr/lib/libacfg.so
+/etc/acfg_common.conf
+/usr/sbin/acfg_tool
+/etc/init.d/qca-acfg

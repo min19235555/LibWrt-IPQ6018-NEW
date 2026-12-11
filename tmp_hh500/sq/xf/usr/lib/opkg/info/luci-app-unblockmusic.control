@@ -1,0 +1,11 @@
+Package: luci-app-unblockmusic
+Version: 2.3.5-18
+Depends: libc, dnsmasq-full, ipset, uclient-fetch, UnblockNeteaseMusic-Go
+Source: package/lean/luci-app-unblockmusic
+SourceName: luci-app-unblockmusic
+License: Apache-2.0
+Section: luci
+Maintainer: lean
+Architecture: all
+Installed-Size: 6895
+Description:  LuCI support for Unblock NeteaseCloudMusic

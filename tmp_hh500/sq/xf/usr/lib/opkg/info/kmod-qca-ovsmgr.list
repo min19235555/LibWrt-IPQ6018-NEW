@@ -1,0 +1,2 @@
+/etc/modules.d/50-qca-ovsmgr
+/lib/modules/5.4.164/qca-ovsmgr.ko

@@ -1,0 +1,10 @@
+Package: minidump
+Version: g-1
+Depends: libc
+Source: qca/feeds/minidump/minidump
+SourceName: minidump
+Section: QTI
+Maintainer: Qualcomm Technologies, Inc.
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 3597
+Description:  QTI minidump

@@ -1,0 +1,10 @@
+Package: iptables-mod-physdev
+Version: 1.8.3-1
+Depends: libc, iptables, kmod-ipt-physdev
+Source: package/network/utils/iptables
+SourceName: iptables-mod-physdev
+License: GPL-2.0
+Section: net
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 1815
+Description:  The iptables physdev match.

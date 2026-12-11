@@ -1,0 +1,12 @@
+Package: iptables-mod-fullconenat
+Version: 2022-02-13-108a36cb-6
+Depends: libc, iptables, kmod-ipt-fullconenat
+Source: package/lean/fullconenat
+SourceName: iptables-mod-fullconenat
+License: GPL-2.0
+LicenseFiles: LICENSE
+Section: net
+Maintainer: Chion Tang <tech@chionlab.moe>
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 2428
+Description:  FULLCONENAT iptables extension

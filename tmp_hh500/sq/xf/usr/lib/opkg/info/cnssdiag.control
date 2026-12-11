@@ -1,0 +1,10 @@
+Package: cnssdiag
+Version: g
+Depends: libc, qca-diag, libnl200
+Source: qca/feeds/qca/utils/cnssdiag
+SourceName: cnssdiag
+Section: QCA
+Maintainer: Qualcomm Atheros
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 61124
+Description:  QCA cnssdiag utils

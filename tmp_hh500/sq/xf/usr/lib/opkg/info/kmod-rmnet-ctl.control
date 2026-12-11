@@ -1,0 +1,9 @@
+Package: kmod-rmnet-ctl
+Version: 5.4.164+g63ebcad-1
+Depends: kernel (=5.4.164-1-e5b61e47a7ff0c7c7755b0d5c314b376)
+Source: qca/feeds/lte-data-oss/core
+SourceName: kmod-rmnet-ctl
+Section: kernel
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 3248
+Description:  RMNET CTL module for handling QMAP commands for flow control purposes

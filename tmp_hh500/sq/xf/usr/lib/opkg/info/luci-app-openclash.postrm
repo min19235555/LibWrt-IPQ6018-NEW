@@ -1,0 +1,20 @@
+#!/bin/sh
+	rm -rf /etc/openclash
+	rm -rf /tmp/openclash.log
+	rm -rf /tmp/openclash_start.log
+	rm -rf /tmp/openclash_last_version
+	rm -rf /tmp/openclash_config.tmp
+	rm -rf /tmp/openclash.change
+	rm -rf /tmp/Proxy_Group
+	rm -rf /tmp/rules_name
+	rm -rf /tmp/rule_providers_name
+	rm -rf /tmp/clash_last_version
+	rm -rf /usr/share/openclash/backup
+	rm -rf /tmp/openclash_fake_filter.list
+	rm -rf /tmp/openclash_servers_fake_filter.conf
+	rm -rf /tmp/dler*
+	uci -q delete firewall.openclash
+	uci -q commit firewall
+	uci -q delete ucitrack.@openclash[-1]
+	uci -q commit ucitrack
+	rm -rf /tmp/luci-*

@@ -1,0 +1,9 @@
+Package: adbyby
+Version: 2.7-20200315
+Depends: libc
+Source: package/lean/adbyby
+SourceName: adbyby
+Section: net
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 455232
+Description:  Adbyby is a powerful adblock module to block ad,just like adblock.

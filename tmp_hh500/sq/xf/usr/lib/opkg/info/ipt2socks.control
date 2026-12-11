@@ -1,0 +1,10 @@
+Package: ipt2socks
+Version: 1.1.3-3
+Depends: libc, libpthread
+Source: package/helloworld/ipt2socks
+SourceName: ipt2socks
+License: AGPL-3.0
+Section: net
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 26064
+Description:  Utility for converting iptables (redirect/tproxy) to socks5.

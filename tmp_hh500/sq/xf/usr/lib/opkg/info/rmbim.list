@@ -1,0 +1,4 @@
+/lib/netifd/proto/mbim.sh
+/usr/lib/rooter/mbim/monitor.sh
+/sbin/umbim
+/usr/lib/rooter/mbim/mbimdata.sh

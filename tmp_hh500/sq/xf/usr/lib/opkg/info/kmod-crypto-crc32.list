@@ -1,0 +1,3 @@
+/etc/modules.d/04-crypto-crc32
+/etc/modules-boot.d/04-crypto-crc32
+/lib/modules/5.4.164/crc32_generic.ko

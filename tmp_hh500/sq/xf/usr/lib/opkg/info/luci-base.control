@@ -1,0 +1,10 @@
+Package: luci-base
+Version: git-21.280.14233-9b796b1-1
+Depends: libc, lua, libuci-lua, luci-lib-nixio, luci-lib-ip, rpcd, libubus-lua, luci-lib-jsonc
+Source: qca/feeds/luci/modules/luci-base
+SourceName: luci-base
+License: Apache-2.0
+Section: luci
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 109635
+Description:  LuCI core libraries

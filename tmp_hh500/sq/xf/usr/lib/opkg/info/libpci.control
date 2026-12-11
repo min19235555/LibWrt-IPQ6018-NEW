@@ -1,0 +1,12 @@
+Package: libpci
+Version: 3.6.2-3
+Depends: libc
+Source: qca/feeds/packages/utils/pciutils
+SourceName: libpci
+License: GPL-2.0
+LicenseFiles: COPYING
+Section: libs
+Maintainer: Lucian Cristian <lucian.cristian@gmail.com>
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 17925
+Description:  Linux PCI Libraries

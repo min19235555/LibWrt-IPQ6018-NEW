@@ -1,0 +1,5 @@
+/usr/sbin/pppoe-relay
+/lib/upgrade/keep.d/rp-pppoe-relay
+/etc/init.d/pppoe-relay
+/etc/hotplug.d/iface/65-pppoe
+/etc/uci-defaults/pppoe-relay.default

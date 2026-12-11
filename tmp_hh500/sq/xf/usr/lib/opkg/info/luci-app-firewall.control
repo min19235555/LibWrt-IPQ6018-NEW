@@ -1,0 +1,10 @@
+Package: luci-app-firewall
+Version: git-21.280.14233-9b796b1-1
+Depends: libc, firewall
+Source: qca/feeds/luci/applications/luci-app-firewall
+SourceName: luci-app-firewall
+License: Apache-2.0
+Section: luci
+Architecture: all
+Installed-Size: 10104
+Description:  Firewall and Portforwarding application

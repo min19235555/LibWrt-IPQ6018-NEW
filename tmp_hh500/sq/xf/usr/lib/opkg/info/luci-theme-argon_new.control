@@ -1,0 +1,9 @@
+Package: luci-theme-argon_new
+Version: 1.7.1-20201022
+Depends: libc
+Source: package/lean/luci-theme-argon_new
+SourceName: luci-theme-argon_new
+Section: luci
+Architecture: all
+Installed-Size: 1166059
+Description:  Argon_new kenzo 

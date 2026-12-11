@@ -1,0 +1,10 @@
+Package: ext-buttons
+Version: 1.000-1
+Depends: libc
+Source: package/wo/rooter/0basicsupport/ext-buttons
+SourceName: ext-buttons
+Section: utils
+Maintainer: Created by DM/makefile by Cobia@whirlpool
+Architecture: all
+Installed-Size: 1944
+Description:  Helper scripts to install button support

@@ -1,0 +1,10 @@
+Package: qcmbr
+Version: g-1
+Depends: libc, libpthread, librt
+Source: qca/feeds/qca/utils/qcmbr
+SourceName: qcmbr
+Section: QCA
+Maintainer: Qualcomm Atheros
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 16851
+Description:  - QCA ART Driver & tools

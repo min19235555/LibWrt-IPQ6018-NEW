@@ -1,0 +1,9 @@
+Package: luci-i18n-upnp-zh-cn
+Version: git-21.280.14233-9b796b1-1
+Depends: libc, luci-app-upnp
+Source: qca/feeds/luci/applications/luci-app-upnp
+SourceName: luci-i18n-upnp-zh-cn
+Section: luci
+Architecture: all
+Installed-Size: 1454
+Description:  Translation for luci-app-upnp - 简体中文 (Simplified Chinese)

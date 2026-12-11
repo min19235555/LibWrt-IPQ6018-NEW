@@ -1,0 +1,6 @@
+/usr/lib/lua/luci/model/smartdns.lua
+/etc/uci-defaults/50_luci-smartdns
+/usr/lib/lua/luci/view/smartdns/smartdns_status.htm
+/usr/lib/lua/luci/controller/smartdns.lua
+/usr/lib/lua/luci/model/cbi/smartdns/smartdns.lua
+/usr/lib/lua/luci/model/cbi/smartdns/upstream.lua

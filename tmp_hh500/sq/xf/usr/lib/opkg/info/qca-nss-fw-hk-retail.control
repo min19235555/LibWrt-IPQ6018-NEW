@@ -1,0 +1,10 @@
+Package: qca-nss-fw-hk-retail
+Version: 001-1
+Depends: libc
+Provides: qca-nss-fw-hk
+Source: qca/feeds/nss/qca-nss-fw-hk-retail
+SourceName: qca-nss-fw-hk-retail
+Section: kernel
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 419663
+Description:  This package contains the NSS firmwares (retail) for QTI chipset

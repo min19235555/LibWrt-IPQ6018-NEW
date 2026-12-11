@@ -1,0 +1,10 @@
+Package: default-settings
+Version: 1.1
+Depends: libc
+Source: package/wo/default-settings
+SourceName: default-settings
+License: GPL-3.0
+Section: luci
+Architecture: all
+Installed-Size: 258
+Description:  LuCI support for Default Settings

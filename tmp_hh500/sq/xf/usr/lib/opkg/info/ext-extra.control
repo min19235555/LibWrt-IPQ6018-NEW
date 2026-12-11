@@ -1,0 +1,10 @@
+Package: ext-extra
+Version: 1.000-1
+Depends: libc
+Source: package/wo/rooter/0basicapps/ext-extra
+SourceName: ext-extra
+Section: utils
+Maintainer: Created by DM/makefile by Cobia@whirlpool
+Architecture: all
+Installed-Size: 2465
+Description:  Helper scripts to install Scheduled Reboot

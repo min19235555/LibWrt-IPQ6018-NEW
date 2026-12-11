@@ -1,0 +1,9 @@
+Package: kmod-qca-nss-drv-vxlanmgr
+Version: 5.4.164+ga735f0f-2
+Depends: kernel (=5.4.164-1-e5b61e47a7ff0c7c7755b0d5c314b376), kmod-qca-nss-drv, kmod-vxlan
+Source: qca/feeds/nss-host/qca-nss-clients
+SourceName: kmod-qca-nss-drv-vxlanmgr
+Section: kernel
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 14176
+Description:  NSS VxLAN Manager for QCA NSS driver

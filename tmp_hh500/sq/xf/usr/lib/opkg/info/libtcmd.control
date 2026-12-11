@@ -1,0 +1,10 @@
+Package: libtcmd
+Version: g-1
+Depends: libc, libpthread, libnl200
+Source: qca/feeds/qca/utils/libtcmd
+SourceName: libtcmd
+Section: QCA
+Maintainer: Qualcomm Atheros
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 4485
+Description:  QCA libtcmd utils

@@ -1,0 +1,9 @@
+Package: upx
+Version: 3.96-amd64_linux
+Depends: libc
+Source: qca/feeds/platform_utils/qti-upx
+SourceName: upx
+Section: utils
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 137
+Description:  UPX Compression Tool

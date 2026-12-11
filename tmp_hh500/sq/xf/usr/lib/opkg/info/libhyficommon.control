@@ -1,0 +1,10 @@
+Package: libhyficommon
+Version: g-1
+Depends: libc, qca-son-mem-debug
+Source: qca/feeds/qca-lib/libqcacommon
+SourceName: libhyficommon
+Section: QCA
+Maintainer: Qualcomm Atheros, Inc.
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 29990
+Description:  This Package contains the Hy-Fi Common Functionality Library

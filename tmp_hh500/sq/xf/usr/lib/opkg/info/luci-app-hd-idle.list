@@ -1,0 +1,3 @@
+/usr/lib/lua/luci/controller/hd_idle.lua
+/usr/lib/lua/luci/model/cbi/hd_idle.lua
+/etc/uci-defaults/40_luci-hd_idle

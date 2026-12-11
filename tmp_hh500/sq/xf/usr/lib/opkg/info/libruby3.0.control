@@ -1,0 +1,13 @@
+Package: libruby3.0
+Version: 3.0.4-1
+Depends: libc, libpthread, librt, libgmp10, zlib
+Provides: libruby
+Source: qca/feeds/packages/lang/ruby
+SourceName: libruby
+License: BSD-2-Clause
+LicenseFiles: COPYING
+Section: libs
+Maintainer: Luiz Angelo Daros de Luca <luizluca@gmail.com>
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 1028334
+Description:  Ruby scripting language (shared library)

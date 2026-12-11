@@ -1,0 +1,14 @@
+Package: hysteria
+Version: 1.2.0-1
+Depends: libc, ca-bundle
+Source: package/helloworld/hysteria
+SourceName: hysteria
+License: MIT
+Section: net
+Maintainer: Tianling Shen <cnsztl@immortalwrt.org>
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 5865964
+Description:  Hysteria is a feature-packed network utility optimized for networks
+ of poor quality (e.g. satellite connections, congested public Wi-Fi,
+ connecting from China to servers abroad) powered by a custom version
+ of QUIC protocol.

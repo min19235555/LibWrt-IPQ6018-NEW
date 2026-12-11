@@ -1,0 +1,10 @@
+Package: tcping
+Version: 0.3
+Depends: libc
+Source: package/helloworld/tcping
+SourceName: tcping
+License: GPL-2.0-only
+Section: net
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 3542
+Description:  tcping measures the latency of a tcp-connection

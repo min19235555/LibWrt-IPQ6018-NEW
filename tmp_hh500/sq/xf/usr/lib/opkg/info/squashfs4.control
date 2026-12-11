@@ -1,0 +1,9 @@
+Package: squashfs4
+Version: 4.2
+Depends: libc, liblzma, zlib
+Source: qca/feeds/platform_utils/squashfs4
+SourceName: squashfs4
+Section: utils
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 81449
+Description:  squashfs tools

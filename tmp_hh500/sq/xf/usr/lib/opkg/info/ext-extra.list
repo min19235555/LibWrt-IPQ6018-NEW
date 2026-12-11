@@ -1,0 +1,6 @@
+/etc/config/schedule
+/usr/lib/lua/luci/model/cbi/schedule.lua
+/usr/lib/lua/luci/controller/schedule.lua
+/usr/lib/lua/luci/model/cbi/admin_system/cronnew.lua
+/usr/lib/rooter/luci/reboot.sh
+/usr/lib/rooter/luci/croncat.sh

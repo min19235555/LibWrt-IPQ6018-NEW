@@ -1,0 +1,11 @@
+Package: iw
+Version: 5.9-1
+Depends: libc, libnl-tiny
+Source: qca/feeds/wlan-iw/package/network/utils/iw
+SourceName: iw
+License: GPL-2.0
+Section: net
+Maintainer: Felix Fietkau <nbd@openwrt.org>
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 73537
+Description:  cfg80211 interface configuration utility

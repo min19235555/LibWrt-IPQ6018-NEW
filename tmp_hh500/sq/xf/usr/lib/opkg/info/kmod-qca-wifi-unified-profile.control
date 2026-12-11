@@ -1,0 +1,11 @@
+Package: kmod-qca-wifi-unified-profile
+Version: 5.4.164+g-1
+Depends: kernel (=5.4.164-1-e5b61e47a7ff0c7c7755b0d5c314b376), libgcc1, libc, wireless-tools, librt, kmod-cfg80211-linux, libroxml3.0.2, libnl200, qca-cfg80211, kmod-qca-nss-drv
+Provides: kmod-qca-wifi
+Source: qca/feeds/qca/net/qca-wifi
+SourceName: kmod-qca-wifi-unified-profile
+Section: QCA
+Maintainer: Qualcomm Atheros
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 3982932
+Description:  QCA Wireless LAN Driver

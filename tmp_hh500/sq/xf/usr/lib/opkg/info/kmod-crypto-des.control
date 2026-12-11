@@ -1,0 +1,10 @@
+Package: kmod-crypto-des
+Version: 5.4.164-1
+Depends: kernel (=5.4.164-1-e5b61e47a7ff0c7c7755b0d5c314b376)
+Source: package/kernel/linux
+SourceName: kmod-crypto-des
+License: GPL-2.0
+Section: kernel
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 199
+Description:  DES/3DES cipher CryptoAPI module

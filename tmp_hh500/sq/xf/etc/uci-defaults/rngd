@@ -1,0 +1,13 @@
+#!/bin/sh
+
+uci -q show system.@rngd[0] || {
+	uci add system rngd
+	uci set system.@rngd[0].enabled=0
+	uci set system.@rngd[0].device=/dev/urandom
+	uci commit
+}
+uci set system.@rngd[0].enabled=1
+if [ -e /dev/hwrng ]; then
+	uci set system.@rngd[0].device=/dev/hwrng
+fi
+uci commit

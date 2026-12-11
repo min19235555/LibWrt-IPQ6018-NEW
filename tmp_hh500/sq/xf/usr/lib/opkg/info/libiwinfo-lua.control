@@ -1,0 +1,12 @@
+Package: libiwinfo-lua
+Version: 2018-12-25-dd508af4
+Depends: libc, libiwinfodd508af4, liblua5.1.5
+Source: package/network/utils/iwinfo
+SourceName: libiwinfo-lua
+License: GPL-2.0
+Section: lang
+Maintainer: Jo-Philipp Wich <jow@openwrt.org>
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 6064
+Description:  This is the Lua binding for the iwinfo library. It provides access to all enabled
+ backends.

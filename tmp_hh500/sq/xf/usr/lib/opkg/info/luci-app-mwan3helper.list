@@ -1,0 +1,17 @@
+/etc/mwan3helper/chinatelecom.txt
+/usr/lib/lua/luci/view/mwan3helper/mwan3helper_status.htm
+/etc/mwan3helper/all_cn.txt
+/etc/mwan3helper/cernet.txt
+/etc/mwan3helper/gfw.txt
+/usr/lib/lua/luci/controller/mwan3helper.lua
+/etc/mwan3helper/crtc.txt
+/etc/uci-defaults/luci-mwan3helper
+/etc/mwan3helper/unicom_cnc.txt
+/etc/mwan3helper/othernet.txt
+/etc/config/mwan3helper
+/usr/lib/lua/luci/model/cbi/mwan3helper/client.lua
+/etc/mwan3helper/genipset.sh
+/usr/lib/lua/luci/model/cbi/mwan3helper/list.lua
+/etc/mwan3helper/gwbn.txt
+/etc/mwan3helper/cmcc.txt
+/etc/init.d/mwan3helper

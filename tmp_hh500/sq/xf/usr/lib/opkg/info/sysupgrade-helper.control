@@ -1,0 +1,9 @@
+Package: sysupgrade-helper
+Version: g664e854ab0-1
+Depends: libc
+Source: qca/feeds/platform_utils/sysupgrade-helper
+SourceName: sysupgrade-helper
+Section: boot
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 122158
+Description:  U-boot images tools (dumpimage, mkimage)

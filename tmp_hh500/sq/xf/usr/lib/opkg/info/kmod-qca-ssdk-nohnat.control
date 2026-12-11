@@ -1,0 +1,10 @@
+Package: kmod-qca-ssdk-nohnat
+Version: 5.4.164+g4398b4da-1
+Depends: kernel (=5.4.164-1-e5b61e47a7ff0c7c7755b0d5c314b376)
+Provides: qca-ssdk
+Source: qca/feeds/ssdk/qca-ssdk
+SourceName: kmod-qca-ssdk-nohnat
+Section: kernel
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 755444
+Description:  Kernel driver for QCA SSDK

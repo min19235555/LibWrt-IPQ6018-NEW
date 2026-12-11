@@ -1,0 +1,10 @@
+Package: qca-nss-fw-eip-hk
+Version: 2.5.7-1
+Depends: libc
+Provides: qca-nss-fw-eip
+Source: qca/feeds/nss-prop/qca-nss-fw-eip-hk
+SourceName: qca-nss-fw-eip-hk
+Section: kernel
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 8574
+Description:  This package contains the NSS firmwares (hk) for QCA chipset

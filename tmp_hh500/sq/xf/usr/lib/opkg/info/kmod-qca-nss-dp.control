@@ -1,0 +1,9 @@
+Package: kmod-qca-nss-dp
+Version: 5.4.164+gdfef4cf-1
+Depends: kernel (=5.4.164-1-e5b61e47a7ff0c7c7755b0d5c314b376), kmod-qca-ssdk-nohnat
+Source: qca/feeds/nss-host/qca-nss-dp
+SourceName: kmod-qca-nss-dp
+Section: kernel
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 26236
+Description:  Kernel driver for NSS data plane

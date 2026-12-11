@@ -1,0 +1,12 @@
+Package: qca-acfg
+Version: g-1
+Depends: libc, libgcc1, wireless-tools, librt, kmod-cfg80211-linux, libnl200, qca-cfg80211
+Source: qca/feeds/qca/net/qca-acfg
+SourceName: qca-acfg
+Section: QCA
+Maintainer: Qualcomm Atheros
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 170565
+Description:  QCA configuration utility provides a set of library
+ API's through which user applications can configure
+ and register events for wifi driver and hostap

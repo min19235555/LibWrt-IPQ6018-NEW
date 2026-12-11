@@ -1,0 +1,6 @@
+/etc/hotplug.d/button/00-button
+/etc/hotplug.d/button/10-buttonchk
+/usr/lib/lua/luci/controller/buttons.lua
+/etc/btnaction.sh
+/usr/lib/lua/luci/model/cbi/buttons/buttons.lua
+/etc/init.d/buttons

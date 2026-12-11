@@ -1,0 +1,11 @@
+Package: vsftpd-alt
+Version: 3.0.5-1
+Depends: libc, libuci20130104
+Source: package/lean/vsftpd-alt
+SourceName: vsftpd-alt
+License: GPLv2
+Section: net
+Maintainer: Cezary Jackiewicz <cezary@eko.one.pl>
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 43720
+Description:  A fast and secure FTP server (with aio support)

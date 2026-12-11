@@ -1,0 +1,9 @@
+Package: luci-theme-material
+Version: git-21.280.14233-9b796b1-1
+Depends: libc
+Source: qca/feeds/luci/themes/luci-theme-material
+SourceName: luci-theme-material
+Section: luci
+Architecture: all
+Installed-Size: 50562
+Description:  Material Theme

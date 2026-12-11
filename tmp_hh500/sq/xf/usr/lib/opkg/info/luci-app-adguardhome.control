@@ -1,0 +1,9 @@
+Package: luci-app-adguardhome
+Version: 15
+Depends: libc, wget
+Source: package/lean/luci-app-adguardhome
+SourceName: luci-app-adguardhome
+Section: luci
+Architecture: all
+Installed-Size: 90544
+Description:  LuCI support for adguardhome

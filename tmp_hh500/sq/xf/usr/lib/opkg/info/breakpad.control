@@ -1,0 +1,10 @@
+Package: breakpad
+Version: 0.1-1
+Depends: libc, libstdcpp6
+Source: qca/feeds/platform_utils/breakpad/breakpad
+SourceName: breakpad
+Section: BREAKPAD
+Maintainer: Google
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 13696
+Description:  breakpad

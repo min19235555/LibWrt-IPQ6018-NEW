@@ -1,0 +1,9 @@
+Package: luci-app-hd-idle
+Version: git-21.280.14233-9b796b1-1
+Depends: libc, hd-idle
+Source: qca/feeds/luci/applications/luci-app-hd-idle
+SourceName: luci-app-hd-idle
+Section: luci
+Architecture: all
+Installed-Size: 982
+Description:  Hard Disk Idle Spin-Down module

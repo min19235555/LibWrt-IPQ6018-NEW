@@ -1,0 +1,2 @@
+/etc/modules.d/30-cfg80211-linux
+/lib/modules/5.4.164/cfg80211.ko

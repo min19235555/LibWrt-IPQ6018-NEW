@@ -1,0 +1,9 @@
+Package: qca-cnss-daemon
+Version: g-1
+Depends: libc, libnl200, libpthread, qca-qmi-framework, breakpad-wrapper
+Source: qca/feeds/qca/utils/qca-cnss-daemon
+SourceName: qca-cnss-daemon
+Section: QCA
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 16849
+Description:  QCA Linux QMI sotware

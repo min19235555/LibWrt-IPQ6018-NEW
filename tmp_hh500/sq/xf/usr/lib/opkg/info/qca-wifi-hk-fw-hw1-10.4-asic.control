@@ -1,0 +1,10 @@
+Package: qca-wifi-hk-fw-hw1-10.4-asic
+Version: WLAN.HK.2.7.r6-00017-QCAHKSWPL_SILICONZ-1-1
+Depends: libc
+Source: qca/feeds/qca_hk/net/qca-hk
+SourceName: qca-wifi-hk-fw-hw1-10.4-asic
+Section: QCA
+Maintainer: Qualcomm Atheros
+Architecture: all
+Installed-Size: 104
+Description:  This package contains the qca-wifi firmware(-hw1-10.4-asic) used in 10.x drivers

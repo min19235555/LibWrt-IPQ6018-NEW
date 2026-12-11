@@ -1,0 +1,2 @@
+/etc/modules.d/33-rmnet-core
+/lib/modules/5.4.164/rmnet_core.ko

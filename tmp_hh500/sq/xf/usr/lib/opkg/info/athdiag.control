@@ -1,0 +1,9 @@
+Package: athdiag
+Version: g-1
+Depends: libc
+Source: qca/feeds/athdiag/athdiag
+SourceName: athdiag
+Section: QCA
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 3999
+Description:  athdiag command support for ath10k

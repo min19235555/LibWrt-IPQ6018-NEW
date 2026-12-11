@@ -1,0 +1,11 @@
+Package: kmod-nat46
+Version: 5.4.164+2020-06-26-1182f307-1
+Depends: kernel (=5.4.164-1-e5b61e47a7ff0c7c7755b0d5c314b376), kmod-nf-conntrack6
+Source: package/kernel/nat46
+SourceName: kmod-nat46
+License: GPL-2.0
+Section: kernel
+Maintainer: Hans Dedecker <dedeckeh@gmail.com>
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 19458
+Description:  Stateless NAT46 translation kernel module

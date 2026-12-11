@@ -1,0 +1,9 @@
+Package: qca-ssdk-shell
+Version: geecdfac-1
+Depends: libc
+Source: qca/feeds/ssdk/qca-ssdk-shell
+SourceName: qca-ssdk-shell
+Section: QCA
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 228286
+Description:  Shell application for QCA SSDK

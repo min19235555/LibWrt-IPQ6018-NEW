@@ -1,0 +1,9 @@
+Package: aq-fw-download
+Version: 1.0-1
+Depends: libc
+Source: qca/feeds/nss-prop/aq-fw-download
+SourceName: aq-fw-download
+Section: QCA
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 6484
+Description:  Aquantia FW downloader utitlity

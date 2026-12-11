@@ -1,0 +1,9 @@
+Package: qca-time-services
+Version: g-1
+Depends: libc, libpthread, qca-qmi-framework
+Source: qca/feeds/qca-platform-utils/qca-time-services
+SourceName: qca-time-services
+Section: QCA
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 9630
+Description:  QCA Time Services software

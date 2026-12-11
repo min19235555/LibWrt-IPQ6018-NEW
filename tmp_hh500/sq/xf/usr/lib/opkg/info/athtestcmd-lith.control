@@ -1,0 +1,9 @@
+Package: athtestcmd-lith
+Version: g-1
+Depends: libc
+Source: qca/feeds/athtestcmd/athtestcmd
+SourceName: athtestcmd-lith
+Section: QCA
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 84989
+Description:  qcatestcmd command support for lithium

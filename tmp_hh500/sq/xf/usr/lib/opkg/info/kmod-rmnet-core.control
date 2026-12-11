@@ -1,0 +1,9 @@
+Package: kmod-rmnet-core
+Version: 5.4.164+g63ebcad-1
+Depends: kernel (=5.4.164-1-e5b61e47a7ff0c7c7755b0d5c314b376), kmod-rmnet-ctl
+Source: qca/feeds/lte-data-oss/core
+SourceName: kmod-rmnet-core
+Section: kernel
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 38427
+Description:  RMNET driver for handling data in multiplexing and aggregation protocol (MAP) format

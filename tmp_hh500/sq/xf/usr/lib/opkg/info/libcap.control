@@ -1,0 +1,12 @@
+Package: libcap
+Version: 2.63
+Depends: libc
+Source: qca/feeds/packages/libs/libcap
+SourceName: libcap
+License: GPL-2.0-only
+LicenseFiles: License
+Section: libs
+Maintainer: Paul Wassi <p.wassi@gmx.at>
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 14293
+Description:  Linux capabilities library library

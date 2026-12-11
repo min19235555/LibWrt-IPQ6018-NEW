@@ -1,0 +1,13 @@
+Package: libwebsockets-full
+Version: 3.1.0-1
+Depends: libc, zlib, libcap, libopenssl1.1, libuv1
+Provides: libwebsockets
+Source: qca/feeds/packages/libs/libwebsockets
+SourceName: libwebsockets-full
+License: LGPL-2.1+exception
+LicenseFiles: LICENSE
+Section: libs
+Maintainer: Karl Palsson <karlp@etactica.com>
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 119823
+Description:  libwebsockets (Full - OpenSSL, libuv, plugins, CGI)

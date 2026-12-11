@@ -1,0 +1,12 @@
+Package: dns2tcp
+Version: 1.1.0-1
+Depends: libc
+Source: package/helloworld/dns2tcp
+SourceName: dns2tcp
+License: AGPL-3.0-only
+LicenseFiles: LICENSE
+Section: net
+Maintainer: Tianling Shen <cnsztl@immortalwrt.org>
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 11003
+Description:  utility to convert dns query from udp to tcp

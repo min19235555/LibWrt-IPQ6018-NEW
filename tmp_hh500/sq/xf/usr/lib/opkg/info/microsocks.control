@@ -1,0 +1,13 @@
+Package: microsocks
+Version: 1.0.3
+Depends: libc, libpthread
+Source: package/helloworld/microsocks
+SourceName: microsocks
+License: MIT
+LicenseFiles: COPYING
+Section: net
+Maintainer: lean
+Architecture: aarch64_cortex-a53_neon-vfpv4
+Installed-Size: 5535
+Description:  A SOCKS5 service that you can run on your remote boxes to tunnel connections
+ through them, if for some reason SSH doesn't cut it for you.
