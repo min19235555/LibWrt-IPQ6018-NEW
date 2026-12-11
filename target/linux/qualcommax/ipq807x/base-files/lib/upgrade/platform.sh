@@ -62,6 +62,7 @@ platform_do_upgrade() {
 	netgear,wax218|\
 	netgear,wax620|\
 	netgear,wax630|\
+	tcl,hh500e|\
 	zyxel,nwa210ax)
 		nand_do_upgrade "$1"
 		;;

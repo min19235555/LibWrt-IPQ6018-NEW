@@ -83,6 +83,11 @@ yuncore,ax880)
 zbtlink,zbt-z800ax)
 	ucidef_set_led_netdev "internet" "Internet" "green:wan-online" "wan"
 	;;
+tcl,hh500e)
+	ucidef_set_led_netdev "wan" "WAN" "blue:wan" "wan" "tx rx link_10 link_100 link_1000"
+	ucidef_set_led_wlan "wlan2g" "WIFI 2.4GHz" "blue:wlan-2ghz" "phy1radio"
+	ucidef_set_led_wlan "wlan5g" "WIFI 5GHz" "blue:wlan-5ghz" "phy0radio"
+	;;
 esac
 
 board_config_flush

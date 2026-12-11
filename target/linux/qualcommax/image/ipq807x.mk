@@ -431,6 +431,23 @@ define Device/tplink_deco-x80-5g
 endef
 TARGET_DEVICES += tplink_deco-x80-5g
 
+define Device/tcl_hh500e
+	$(call Device/FitImage)
+	$(call Device/UbiFit)
+	DEVICE_VENDOR := TCL
+	DEVICE_MODEL := HH500E-2XE8GBX
+	BLOCKSIZE := 128k
+	PAGESIZE := 2048
+	SOC := ipq8074
+	DEVICE_DTS_CONFIG := config@hk09
+	IMAGES += factory.bin
+	IMAGE/factory.bin := append-ubi | qsdk-ipq-factory-nand
+	DEVICE_PACKAGES := ipq-wifi-tcl_hh500e kmod-mhi-bus kmod-mhi-pci-generic \
+		kmod-mhi-net kmod-mhi-wwan-ctrl kmod-usb-serial-option \
+		kmod-usb-serial-qualcomm kmod-usb-net-qmi-wwan uqmi
+endef
+TARGET_DEVICES += tcl_hh500e
+
 define Device/tplink_eap620hd-v1
 	$(call Device/FitImage)
 	$(call Device/UbiFit)
