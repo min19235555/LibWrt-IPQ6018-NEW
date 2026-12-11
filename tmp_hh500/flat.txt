@@ -1,0 +1,13 @@
+ROOT | model = 54436c204848353030452d3258453847425800
+ROOT | compatible = 71636f6d2c61702d686b30390071636f6d2c6970713830373400
+ROOT | qcom,board-id = 0000000800000000
+ROOT | qcom,pmic-id = 00000000000000000000000000000000
+ROOT | #address-cells = 00000002
+ROOT | #size-cells = 00000002
+ROOT | qcom,msm-id = 00000157000000000000018700000000
+ROOT | interrupt-parent = 00000001
+memory | device_type = 6d656d6f727900
+memory | reg = 00000000400000000000000020000000
+memory/reserved-memory | #address-cells = 00000002
+memory/reserved-memory | #size-cells = 00000002
+memory/reserved-memory | ranges = 
