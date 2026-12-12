@@ -65,6 +65,13 @@ platform_do_upgrade() {
 	zyxel,nwa210ax)
 		nand_do_upgrade "$1"
 		;;
+	tcl,hh500e)
+		# u-boot passes the slot it booted from via ubi.mtd=, write the
+		# image back to that very slot
+		CI_UBIPART="$(sed -n 's/.*ubi\.mtd=\([^ ]*\).*/\1/p' /proc/cmdline)"
+		[ -n "$CI_UBIPART" ] || CI_UBIPART="rootfs"
+		nand_do_upgrade "$1"
+		;;
 	asus,rt-ax89x)
 		CI_UBIPART="UBI_DEV"
 		CI_KERNPART="linux"
